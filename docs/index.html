@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光效工作台 · 帮助中心</title>
+<style>
+*{box-sizing:border-box}body{--bg:#101218;--panel:#191e28;--ink:#f2f5fb;--sub:#b5bed0;--line:#303747;--a:#95e5e1;--wash:#1c333a;color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+body.light{color-scheme:light;--bg:#f3f6fa;--panel:white;--ink:#151a25;--sub:#525f73;--line:#d9dfeb;--a:#086963;--wash:#def3f1}
+header,main,footer{max-width:1140px;margin:auto;padding:22px 26px}header{display:flex;align-items:center;gap:12px}header b{flex:1}header span,small,figcaption,footer{color:var(--sub);font-size:14px}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 14px}button{cursor:pointer}button:hover,:focus-visible{outline:2px solid var(--a)}
+main{display:grid;grid-template-columns:208px minmax(0,1fr);gap:32px;padding-top:0}
+nav{display:flex;flex-direction:column;gap:4px}nav a{color:var(--sub);padding:7px 15px;border-radius:8px}nav .on,.note{background:var(--wash);color:var(--a)}
+input{width:100%;padding:14px 18px;font-size:17px}article{margin-top:20px;padding:28px 34px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+h1{font-size:clamp(22px,3vw,32px);line-height:1.4;margin:8px 0 22px}h2{font-size:17px;margin:24px 0 8px}ol{padding:0;list-style:none;counter-reset:step}li{counter-increment:step;display:flex;gap:15px;margin:14px 0}li:before{content:"0" counter(step);color:var(--a);font-weight:bold}
+.note{padding:14px 18px;border-radius:10px}figure{margin:20px 0}img{width:100%;display:block;border-radius:10px}figcaption{text-align:center}article a{display:block;padding:10px 0;border-top:1px solid var(--line)}abbr{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}footer{border-top:1px solid var(--line)}
+#terms{padding:8px 0;color:var(--a)}.map{display:flex;gap:6px}.map a{border:1px solid var(--line);border-radius:9px;text-align:center;padding:20px 6px;flex:1}.map a:nth-child(2){flex:2;background:var(--wash)}
+@media(max-width:750px){header,main,footer{padding:14px}main{display:block}nav{flex-direction:row;overflow:auto;white-space:nowrap;margin-bottom:12px}article{padding:18px}header span{display:none}nav a{padding:6px 10px}}
+</style>
+<body><header><b>光效工作台　<span> /　帮助中心</span></b><a href="#start">首页</a><button id="theme">明暗切换</button></header>
+<main><nav aria-label="分类"></nav><section><input type="search" id="search" placeholder="哪里不会？试试 去路人、雪花、打不开" aria-label="搜索全部教程">
+<article aria-live="polite"></article></section></main>
+<footer>原版软件：光效工作台　·　制作者：空之白　·　GPL-3.0-only　·　不提供担保<br>
+<a href="https://github.com/cxiaobai123/GlowStudio">项目及源码</a>　<a href="https://github.com/cxiaobai123/GlowStudio/blob/v5.3.0-preview.1/LICENSE">许可与再发布条件</a>　<a href="https://github.com/cxiaobai123/GlowStudio/issues">反馈问题</a></footer>
+<noscript>请用支持 JavaScript 的浏览器打开，或阅读免安装包内的开始使用.txt。</noscript>
+<script>
+const initialTopic='start'
+const data=`start|入门|第一张照片怎么修？|上手 添加图片 打开|把一张照片副本拖进工作台，也可以按 Ctrl + O。|进入快修，点「自动起调」。按住空格看原图，松开看效果。|点「导出」，选一个新文件夹，保存 JPG 副本。|第一次只改一张，确认颜色和亮度后再修整套。
+install|入门|下载后找不到软件？|安装 zip EXE 启动|在发布页选 GlowStudio-Windows-x64.zip。Source code 是给开发者的源码。|右键压缩包，点「全部解压」。|进入解压目录，双击 CaptureOneGlowV41.exe。|文件名为兼容旧流程保留，独立修图不需要 Capture One。
+layout|入门|照片、工具和结果在哪里？|界面 导航 布局|左侧队列点照片，选中正在修的那一张。|中间看画面，右侧切换工具。每个工具区标题旁的问号打开对应教程。|底部导出保存结果，工程菜单保存可继续修改的进度。|勾选控制批量范围。点开查看一张，不等于只导出这一张。
+quick|快修|怎么快速找到合适的起点？|快修 自动起调|切到快修，选择一张亮暗有代表性的照片。|点「自动起调」，检查脸部和灯牌。|若高光太亮，转到辉光提高发光阈值。|自动起调会根据画面亮暗推荐光感，其他工具仍可单独调整。
+style|快修|怎样保存自己的修法？|预设 我的风格 参数|调好光感后进入快修，点「保存风格」。|用场景命名，例如「夜场蓝光」。|换到另一张，在「我的风格」里选择它。|不同场地的曝光不同，套用后先看脸和白衣。
+compare|快修|怎样对比原图和细节？|预览 100% 放大 分屏|按住空格查看原图，松开回到效果。|切换到分屏，同时看处理前后。|放大到 100% 检查睫毛、发丝和衣料，再回到适屏看全幅。|适屏会缩小大图，细碎纹理可能看不清。
+glow|辉光|怎样只让灯带发光？|霓虹 发光阈值 光晕|打开辉光，先把光晕亮度调低。|提高发光阈值，直到脸颊不再泛白。|缓慢增加扩散半径，让灯带周围出现一圈柔光。|阈值决定多亮才发光，半径决定光能散多远。
+fog|辉光|脸发白、画面像蒙了一层雾？|过曝 雾感|先降低光晕亮度，再收小扩散半径。|提高发光阈值，保留最亮的光源。|局部仍太亮时，在蒙版里用保护画笔涂过脸部。|按空格检查原片本身是否已经过曝。
+off|辉光|怎么只做合成，不加辉光？|关闭 光效 强度 0|在辉光区把辉光强度降到零。|切换到 AI 合成，选择需要的编辑方式。|检查生成图层是否可见，并保留该层强度。|合成图层强度和辉光强度分开控制。
+effects|特效|让雪落在人物身后|雪花 特效画廊 落雪|从快修打开「特效画廊」，选冬日逆光。|在特效区减小雪花尺寸，调节密度。|在当前特效的蒙版里避开人物，检查肩膀和发梢。|远处的雪用小颗粒，近处只留几片大的。
+petals|特效|樱花、枫叶怎样减少贴纸感？|景深 虚化 清晰|先选樱吹雪或枫林落日，降低密度。|改变分布，让大叶片避开眼睛和嘴。|按照片虚化程度调节特效虚化。想看清叶脉就降低虚化。|景深就是画面里前后有多大范围看得清。
+layers|特效|怎么叠加两种特效？|组合 多层 叠加单层|先在画廊挑一个主要效果。|在快修点「＋ 叠加单层」，增加第二种效果。|选中对应层再调参数和遮挡，逐层检查。|先定主效果，再用少量第二层补气氛。
+embers|特效|怎样给烛光加火星？|战斗余烬 火焰|选择战斗余烬，把数量降到不遮挡人物。|将较亮的火星留在光源附近，让脸部保持干净。|到镜头里的虚拟影棚补一点同方向的暖光。|如果人物肤色变橙，先减弱补光。
+lens|镜头|怎么营造速度感？|拖影 方向 镜头质感|进入镜头，选择带拖影的效果。|增加少量主效果强度，顺着人物动作调整方向。|用「尺度 / 拖影长度」控制拖影距离。|眼睛变糊时缩短拖影，先保证主体清楚。
+studio|镜头|怎样给人物补一道轮廓光？|虚拟影棚 灯光 补光|打开「镜头 → 虚拟影棚」，选一盏灯。|把灯拖到人物侧后方，调颜色和范围。|降到刚好能把头发和背景分开的强度。|先找照片里原有的光源，再决定灯放在哪侧。
+lights|镜头|多盏灯如何配合？|主灯 副灯 多光源|先只调整主灯，确定脸部亮暗方向。|再加一盏较弱的灯，提亮暗侧。|最后给头发边缘加一盏接近环境颜色的灯。|三盏灯都太亮时，脸部会失去立体感。
+grain|镜头|怎么加胶片颗粒？|噪点 暗角 复古|在镜头里找到胶片颗粒。|放大到 100%，从低强度开始增加。|回到适屏检查暗部，必要时减轻暗角。|暗角会压暗画面四周。原图已有明显噪点时少加颗粒。
+portrait|人像|怎么磨皮又保留皮肤纹理？|人像精修 磨皮 去色块|进入人像，放大脸颊和眼睛。|从小幅度「磨皮去色块」开始。|轻加「高频纹理 / 局部锐化」，对照睫毛和毛孔。|高频纹理指毛孔、发丝这样的细小变化。
+skin|人像|脸部明暗不均怎么办？|中性灰 肤色|在人像区用检查视图看明暗分布。|小幅调整中性灰明暗，保留鼻梁到脸颊的过渡。|切回正常画面，比较脸、脖子和手的亮度。|中性灰在这里用来辅助调整亮暗。
+mask|蒙版|怎样选出人物和背景？|抠图 人物识别 选区|在设置里配置 fal.ai，打开「蒙版 → API 人物蒙版」。|确认发送预览副本，等人物选区出现。|检查边缘，用画笔补选或擦除，再选择要调整的一侧。|云端入口识别整体人物，不能逐人细分脸、头发和衣服。
+brush|蒙版|漏掉假发或披风怎么办？|画笔 擦除 补选|显示当前选区，放大发丝和衣摆。|用小画笔补上漏选部分，误选背景时切换擦除。|关闭选区显示，对比边缘有没有亮边。|蒙版决定哪些地方生效。保护蒙版涂到的地方会被保护。
+protect|蒙版|怎么防止辉光盖住脸？|保护 不发光|打开蒙版的保护画笔。|用较大的笔刷覆盖脸颊，再用小笔刷修正眼角。|需要时同时阻止这一区域向外发光。|只保护接收光晕和阻止向外发光是两件事。
+color|色彩|怎么判断灯牌有没有丢细节？|直方图 高光 剪切|先看顶部直方图，左边是暗部，右边是亮部。|分别查看红、绿、蓝通道，检查右端是否堆满。|在色彩区查看溢出提示，再适当减弱亮部。|局部灯泡可以很亮，重点看皮肤和服装有没有丢纹理。
+icc|色彩|为什么不同软件显示的颜色不一样？|ICC sRGB 偏色 色域|查看文件信息中是否带有 ICC（解释颜色的文件信息）。|在设置中核对显示器配置，勿随意给原片指定其他色彩空间。|用支持色彩管理的查看器比较同一文件。|sRGB 是常用的网页色彩范围。云端生成可能无法保留原图的鲜艳颜色。
+tiff|色彩|怎样核对 16 位 TIFF？|高精度 宽色域 核对 TIFF|保留原文件，另存一份没有主动调色的测试副本。|点「核对 TIFF」，选择两份 16 位 RGB TIFF。|查看颜色配置与像素差异，区分主动调整和意外改变。|16 位代表可记录更细的色阶。核对工具只读文件。
+ai|AI 合成|怎么把展馆换成山林？|换背景 整图编辑 大合成|配置支持图片编辑的服务，打开「AI 合成 → 整图编辑」。|输入「保留人物五官、服装和握剑姿势，背景换成山林石阶，右上方暖光」。|确认发送后查看候选，比较眼睛、手指和衣服纹样。|整图编辑可能改变人物。只清理杂物时使用局部重绘。
+cleanup|AI 合成|怎么去路人、灯架和杂物？|清场 去人 删除游客 修补 局部重绘|配置 fal.ai，在「AI 合成 → 整图编辑」选择自由涂选。|只涂红路人和设备。写「延续原墙面、地砖和现场灯光，补齐遮挡处」。|点「API 重绘红区」，确认发送。回来后检查地面接缝和头发。|只去杂物时避免涂满整个背景。选区太大会发送更大范围的照片。
+prompt|AI 合成|提示词怎么写更清楚？|描述 咒语|先写保留什么，例如人物、姿势、假发。|再写只改什么，例如移除右侧三脚架。|最后补光线和材质，例如延续灰色地砖和左侧冷光。|提示词就是你给图像服务的文字要求。
+round|AI 合成|怎么在清场后继续换景？|多轮 历史 候选 重做|先选满意的清场候选。候选就是一次生成得到的备选结果。|以它继续下一轮，写入换景要求。|想试另一种风格，回到上一轮修改提示词，再生成。|保存工程，方便下次找回不同轮次。
+upscale|AI 合成|怎么把结果放大到 4K？|超分 高清 放大 分辨率|选中生成图层中的候选，确认已配置 fal.ai。|展开超分，选择 2× 或 4K，点「API 超分」。|在细节对照里看发丝和眼睛，满意再导出。|超分会推算细节，不能保证还原原有纹理。只选局部候选会只放大局部。
+jobs|AI 合成|生成后去哪里看进度？|AI 任务 队列 后台|打开顶部「AI 任务」。|查看正在处理和待查看的候选，回到对应照片。|如果请求失败，先看提示，再决定是否重发。|云端请求发出后，停止等待可能仍会计费。不要重复点击。
+api|连接服务|没有本地模型怎么用 AI？|API 设置 密钥 OpenAI Gemini 千问|在设置的 AI 模型页选择服务。整图换景需要能编辑图片的模型。|填写服务商提供的地址、模型名和密钥。密钥相当于密码。|用一张允许上传的副本确认发送范围和费用。|普通聊天接口不能直接修图。密钥不要截图或发给别人。
+fal|连接服务|为什么换景能用，人物蒙版却不能用？|fal.ai 密钥 失败|整图编辑和人物蒙版使用不同服务。|在「设置 → AI 模型」找到 fal.ai，填写对应密钥。|再回到人物蒙版、局部重绘或超分操作。|这三项共用 fal.ai 密钥，费用由该服务商收取。
+local|连接服务|怎么连接本地 ComfyUI？|离线 工作流 模型目录|先单独准备 ComfyUI（在电脑上运行图像模型的工具）和所需模型。|在设置的 AI 模型页选安装根目录，应包含 .venv/Scripts/python.exe。|保存并重开设置，核对模型状态。|免安装包没有附带生成模型。基础修图不需要这一步。
+privacy|连接服务|哪些照片会传到云端？|隐私 收费 网络|基础修图可以在本机完成。|云端人物蒙版发送预览副本，重绘发送裁剪画面、选区和描述，整图编辑可能发送整张照片。|确认有授权后再提交。敏感照片优先使用离线工具。|云端服务的收费、留存和使用规则由对应服务商决定。
+batch|工程与导出|怎么一次选多张照片？|全选 队列 多选 批量|在左侧队列按住 Ctrl 点击，逐张切换勾选。|按住 Shift 点击选连续区间。Ctrl + Shift 点击追加一段。|检查勾选数，再同步调整或批量导出副本。|先选两张试调，避免整组套用不适合的参数。
+project|工程与导出|明天怎么接着修？|工程 保存 恢复 自动保存|打开顶部「工程」菜单，保存到空间充足的位置。|下次从工程菜单打开已保存的工程。|异常退出后，先检查恢复入口和保存时间。|工程包含图片副本和编辑记录，分享成片时只发导出的照片。
+export|工程与导出|发社交平台和继续精修，分别存什么？|导出 JPG PNG TIFF WebP 质量|点导出，选择保存目录。|发图优先选 JPG。需要无损图片可选 PNG，继续精修可选 TIFF。|确认文件名与质量，另存副本。|JPG 质量越高一般文件越大。PNG 的压缩级别影响速度和体积，不损失画质。
+capture|工程与导出|怎么从 Capture One 送图？|接入 外部编辑 TIFF|先在独立测试会话里选一张副本。|在「用…来编辑」里指定解压后的 CaptureOneGlowV41.exe，优先选择 16 位 TIFF。|需要批量送图时，打开工作台「Capture One 接入」查看收图目录设置。|首次配置请核对输出位置，避免直接改动原片。
+settings|设置与排查|怎样修改快捷键？|键盘 F1 热键 设置|按 F1 查看已有快捷键。|按 Ctrl + 逗号打开设置，进入快捷键页，按操作名搜索。|修改后保存。要撤回时可只恢复默认快捷键。|部分固定组合键不能改。输入文字时优先使用系统编辑快捷键。
+reset|设置与排查|怎么撤销或复位？|Ctrl Z 恢复 默认|调整滑杆后按 Ctrl + Z 撤销，Ctrl + Y 重做。|双击滑杆圆点恢复该项默认值。|想重调当前工具时，先保存工程，再点复位。|撤销参数不能撤回已经提交的云端请求。
+runtime|设置与排查|打不开，提示缺少 DLL？|VCRUNTIME MSVCP 闪退 无法启动|确认使用 Windows 10 或 11 的 64 位版本。|全部解压后再打开。缺少 VCRUNTIME 或 MSVCP 时，安装微软官方 x64 运行库。|仍失败时记录错误文字和系统版本，提交反馈。|发截图前遮住用户名、照片路径和密钥。
+preview|设置与排查|预览卡顿或看不清怎么办？|性能 内存 预览质量|在设置里搜索预览质量。|拖动卡顿时降低预览比例，精修前再提高。|放大到 100% 检查局部，最后看导出的副本。|预览比例控制屏幕显示，不会给原片增加细节。
+noresult|设置与排查|生成结束却看不到变化？|没效果 不显示 图层|先在 AI 任务确认生成已完成。|切回效果视图，选择新候选，确认生成图层已显示。|检查图层强度和重绘范围，再切换原图对比。|需要调整的是生成图层，不用提高辉光强度。`.split('\n').map(row=>row.trim().split('|'))
+const $=s=>document.querySelector(s), search=$('#search'), box=$('article')
+const groups=[...new Set(data.map(d=>d[1]))], find=id=>data.find(d=>d[0]===id)
+const pictures={start:'journey',cleanup:'journey',ai:'journey',glow:'light',fog:'light',effects:'seasons',petals:'seasons',embers:'embers'}
+const alt={journey:'展馆原片、清场和山林换景对比',light:'开启辉光前后对比',seasons:'樱花、枫叶和落雪',embers:'加入余烬前后对比'}
+const words={'API':'电脑连接外部服务的入口','蒙版':'决定效果作用范围的选区','阈值':'超过这个亮度才发光','超分':'推算细节、放大图片','候选':'生成后可供选择的结果','图层':'可以单独显示或隐藏的一层画面','ICC':'解释图片颜色的配置文件','预设':'保存好的一组调整参数','虚化':'让物体边缘变模糊','直方图':'把画面从暗到亮排成的分布图','色域':'能表示的颜色范围','密钥':'连接服务用的私人凭证'}
+function explain(s){return s.replace(new RegExp(Object.keys(words).join('|'),'g'),w=>'<abbr tabindex="0" title="'+words[w]+'">'+w+'</abbr>')}
+const link=d=>'<a href="#'+d[0]+'">'+d[2]+'</a>'
+function render(){
+ const d=find(location.hash.slice(1))||find(initialTopic)||data[0], [id,group,title,keys,...steps]=d
+ const norm=s=>s.toLowerCase().replace(/[\s，。？?]/g,'')
+ const q=norm(search.value).replace(/^怎么|^如何/,'').replace(/去掉路人|移除路人|清除路人|去除路人/,'去路人'),pic=pictures[id]
+ $('nav').innerHTML=groups.map(g=>'<a class="'+(!q&&g===group?'on':'')+'" href="#'+data.find(t=>t[1]===g)[0]+'">'+g+'</a>').join('')
+ if(q){
+ const results=data.filter(t=>norm(t.join(' ')).includes(q)).sort((a,b)=>Number(norm(b.slice(2,4).join('')).includes(q))-Number(norm(a.slice(2,4).join('')).includes(q)))
+ box.innerHTML='<h1>找到 '+results.length+' 篇教程</h1>'+(results.map(link).join('')||'<p>换个短词试试，例如「路人」「重绘」「发白」。</p>')+'<a href="#start">清除搜索，返回首页</a>';return}
+ const note=steps.pop()
+ document.title=title+' · 光效工作台'
+ const related=data.filter(t=>t[1]===group&&t!==d)
+ if(related.length<2)related.push(find(id==='quick'?'glow':'quick'))
+ box.innerHTML='<small>'+group+'　/　共 '+data.length+' 篇</small><h1>'+title+'</h1>'+
+ (id==='start'||id==='layout'?'<div class="map"><a href="#batch">左侧<br>照片队列</a><a href="#compare">中央<br>画面预览</a><a href="#quick">右侧<br>调整工具</a></div>':'')+
+ '<ol>'+steps.map(s=>'<li><span>'+explain(s)+'</span></li>').join('')+'</ol><div class="note">'+explain(note)+'</div><div id="terms" role="status"></div>'+
+ (pic?'<figure><img src="media/'+pic+'.webp" alt="'+alt[pic]+'"><figcaption>照片为AI生成，仅供参考。</figcaption></figure>':'')+
+ (id==='runtime'?'<a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">微软运行库（联网下载）</a>':'')+
+ (id==='install'?'<a href="https://github.com/cxiaobai123/GlowStudio/releases/tag/v5.3.0-preview.1">下载免安装版</a>':'')+
+ '<h2>相关教程</h2>'+related.map(link).join('')+'<a href="#'+data[(data.indexOf(d)+1)%data.length][0]+'">下一篇　→　'+data[(data.indexOf(d)+1)%data.length][2]+'</a>'
+}
+function go(){search.value='';render();window.scrollTo(0,0)}
+window.onhashchange=go
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)go()})
+for(const ev of ['focusin','click','mouseover'])box.addEventListener(ev,e=>{if(e.target.tagName==='ABBR')$('#terms').textContent=e.target.textContent+' · '+e.target.title})
+search.oninput=render
+search.onkeydown=e=>{if(e.key==='Enter'&&search.value)box.querySelector('a')?.click()}
+try{document.body.classList.toggle('light',localStorage.getItem('glowTheme')==='light')}catch{}
+$('#theme').onclick=()=>{const day=document.body.classList.toggle('light');try{localStorage.setItem('glowTheme',day?'light':'dark')}catch{}}
+render()
+</script></body></html>

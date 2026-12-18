@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 444" width="1200" height="444">
+<title>工作区示意图</title>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#202837"/><stop offset="1" stop-color="#131622"/></linearGradient>
+<linearGradient id="accent"><stop stop-color="#8fe5e0"/><stop offset="1" stop-color="#b4a6ff"/></linearGradient>
+<style>text{font:20px 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#d7dfec}.sm{font-size:17px;fill:#a9bacb}.b{font-weight:bold;fill:#96e6df}.h{font-size:25px;font-weight:bold;fill:white}</style>
+</defs>
+<rect width="1200" height="444" rx="22" fill="url(#bg)"/>
+<text x="32" y="46" class="h">光效工作台</text><text class="sm" x="190" y="45">工作区示意</text><text x="760" y="44">AI 任务　　 设置　　 工程　　 添加图片</text>
+<g fill="#10141c" stroke="#394455"><rect x="28" y="72" width="202" height="290" rx="10"/><rect x="244" y="72" width="600" height="290" rx="10"/><rect x="858" y="72" width="314" height="290" rx="10"/></g>
+<text x="49" y="114" class="b">01　照片队列</text>
+<g fill="#242d3d"><rect x="46" y="140" width="166" height="52" rx="6" stroke="#91e5df"/><rect x="46" y="204" width="166" height="52" rx="6"/><rect x="46" y="268" width="166" height="52" rx="6"/></g>
+<g class="sm"><text x="60" y="173">✓　场照 01</text><text x="60" y="237">✓　场照 02</text><text x="60" y="301">○　场照 03</text></g>
+<text x="269" y="114" class="b">02　画面预览</text><text class="sm" x="690" y="114">适屏　 100%</text>
+<path d="M298 181v-30h32M758 151h32v30M298 292v30h32M758 322h32v-30" stroke="#748097" fill="none" stroke-width="2"/>
+<g text-anchor="middle"><text x="544" y="234" class="h">按住空格看原图</text><text x="544" y="270" class="sm">松开回到调整后的画面</text></g>
+<text x="882" y="114" class="b">03　调整工具</text><text x="882" y="164">快修　AI 合成　辉光　特效</text><text x="882" y="207">人像　蒙版　色彩　镜头</text>
+<path d="M882 234h266" stroke="#394455"/><text x="882" y="275">当前工具</text><text x="1034" y="274" class="b">?　看教程</text>
+<rect x="882" y="306" width="260" height="5" fill="#364155"/><rect x="882" y="306" width="157" height="5" fill="url(#accent)"/><circle cx="1039" cy="308" r="9" fill="#c0bbfc"/>
+<text class="sm" x="32" y="413">帮助中心　·　导出说明</text><text x="967" y="414" class="b">04　导出照片副本</text></svg>

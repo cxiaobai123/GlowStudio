@@ -13,6 +13,12 @@ foreach($kind in '免安装-Windows-x64','源码'){
     }
     try{
         Add-GlowEntry 'LICENSE' 'LICENSE'
+        Add-GlowEntry 'NOTICE.md' 'NOTICE.md'
+        $helpRoot=if($kind -eq '源码'){'docs'}else{'帮助中心'}
+        Add-GlowEntry 'docs/index.html' "$helpRoot/index.html"
+        foreach($photo in 'journey','light','seasons','embers'){
+            Add-GlowEntry "docs/media/$photo.webp" "$helpRoot/media/$photo.webp"
+        }
         Add-GlowEntry 'OPEN-EDITION.md' 'README.md'
         Add-GlowEntry 'Apache-2.0-models.txt' 'Apache-2.0-models.txt'
         Add-GlowEntry 'MODEL-NOTICES.md' 'MODEL-NOTICES.md'

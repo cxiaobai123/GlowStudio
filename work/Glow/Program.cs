@@ -2,6 +2,8 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 
+// SPDX-License-Identifier: GPL-3.0-only
+// 原版软件：光效工作台 · 制作者：空之白 · 署名要求见 NOTICE.md
 namespace CaptureOneGlow;
 
 internal static class Program

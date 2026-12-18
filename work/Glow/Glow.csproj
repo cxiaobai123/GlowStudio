@@ -8,15 +8,20 @@
     <Nullable>enable</Nullable>
     <AssemblyName>CaptureOneGlowV41</AssemblyName>
     <RootNamespace>CaptureOneGlow</RootNamespace>
-    <AssemblyTitle>光效工作台 V5.2.1</AssemblyTitle>
+    <AssemblyTitle>光效工作台 V5.3.0</AssemblyTitle>
+    <Authors>空之白</Authors>
+    <Copyright>原版软件：光效工作台 · 制作者：空之白</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
     <ApplicationIcon>Huangu.ico</ApplicationIcon>
     <Product>光效工作台 · Cos 场照后期</Product>
     <Description>光效工作台 · Cos 场照与光影创作</Description>
-    <Version>5.2.1</Version>
+    <Version>5.3.0</Version>
     <DebugType>none</DebugType>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../GUIDE.md" LogicalName="Glow.Guide.md" />
+    <EmbeddedResource Include="../../docs/index.html" LogicalName="Glow.Help.index.html" />
+    <EmbeddedResource Include="../../docs/media/journey.webp;../../docs/media/light.webp;../../docs/media/seasons.webp;../../docs/media/embers.webp" LogicalName="Glow.Help.%(Filename)%(Extension)" />
     <Resource Include="Huangu.png" />
     <InternalsVisibleTo Include="BloomV2Harness" />
 

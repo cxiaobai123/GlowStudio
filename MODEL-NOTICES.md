@@ -1,6 +1,6 @@
 # 光效工作台 · 模型与分发说明
 
-光效工作台自有代码按 [Apache License 2.0](LICENSE) 发布。第三方依赖、模型、素材和商标遵循各自的许可。
+光效工作台自有代码按 [GPL-3.0-only](LICENSE)（[原版署名](NOTICE.md)） 发布。第三方依赖、模型、素材和商标遵循各自的许可。
 
 ## 开源候选包内的模型
 
@@ -12,7 +12,7 @@
 ## 排除的本地模型
 
 - [Xenova 服装分区](https://huggingface.co/Xenova/segformer_b2_clothes) 的[上游模型卡](https://huggingface.co/mattmdjaga/segformer_b2_clothes) 指向 [NVIDIA SegFormer 许可](https://github.com/NVlabs/SegFormer/blob/master/LICENSE)，用途限研究或评估。开源包排除此权重。商业修图请勿依赖这项本地模型，需另获授权或替换。
-- [mobilint YOLOv8s-seg](https://huggingface.co/mobilint/YOLOv8s-seg) 标为 AGPL-3.0。[Ultralytics 许可说明](https://www.ultralytics.com/license)。不纳入宽松许可分发包。重新捆绑前需处理相应开源义务或另获授权。
+- [mobilint YOLOv8s-seg](https://huggingface.co/mobilint/YOLOv8s-seg) 标为 AGPL-3.0。[Ultralytics 许可说明](https://www.ultralytics.com/license)。不纳入开源版分发包。重新捆绑前需处理相应开源义务或另获授权。
 - [Qwen-Image 2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) 使用研究许可。[FLUX.2 Klein Base 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) 标注 Apache-2.0。两者、配套编码器、其他本地模型、ComfyUI 及用户的第三方提示词库均不随包分发。实际使用的转换文件需单独核查。
 
 ## 云端服务

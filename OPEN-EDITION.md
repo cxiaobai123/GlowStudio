@@ -44,4 +44,4 @@ Windows x64 安装 .NET 10 SDK 和 PowerShell 7，在源码根目录运行 `pwsh
 4. 断网时云端应提示失败，离线工具应仍能使用。
 
 ## 开源许可和素材来源
-自有代码采用 Apache-2.0。第三方条款详见 MODEL-NOTICES.md，实拍素材清单见 work/Glow/PhotoLibrary/Sources.md 或免安装包中的素材出处.md。
+原版软件：光效工作台。制作者：空之白。自有代码采用 GPL-3.0-only，保留署名，详见 LICENSE 和 NOTICE.md。第三方条款详见 MODEL-NOTICES.md，实拍素材清单见 work/Glow/PhotoLibrary/Sources.md 或免安装包中的素材出处.md。

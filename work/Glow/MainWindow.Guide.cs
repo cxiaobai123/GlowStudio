@@ -31,6 +31,44 @@ public partial class MainWindow
         ContentRendered += first;
     }
 
+    private static readonly string[] GuideTopics =
+        ["glow","effects","lens","portrait","mask","color","ai","quick"];
+
+    private void ExportHelp_Click(object sender, RoutedEventArgs e) => OpenHelp(this,"export");
+
+    private void HelpHome_Click(object sender, RoutedEventArgs e) => OpenHelp(this,"start");
+
+    private void TopicHelp_Click(object sender, RoutedEventArgs e) =>
+        OpenHelp(this, (sender as Button)?.Tag as string ?? (postTab==2 && studioDrawer.IsExpanded ? "studio" : GuideTopics[postTab]));
+
+    // A local file per entry also works with browsers that strip fragments from file URLs.
+    private static void OpenHelp(Window owner, string topic)
+    {
+        try
+        {
+            var root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "GlowStudio","OpenEdition","Help","5.3.0");
+            Directory.CreateDirectory(Path.Combine(root,"media"));
+            var assembly=typeof(MainWindow).Assembly;
+            Stream Read(string name)=>assembly.GetManifestResourceStream("Glow.Help."+name)
+                ?? throw new IOException("帮助文件缺失");
+            foreach(var photo in new[]{"journey.webp","light.webp","seasons.webp","embers.webp"})
+            {
+                using var source=Read(photo);
+                using var output=File.Create(Path.Combine(root,"media",photo));
+                source.CopyTo(output);
+            }
+            using var reader=new StreamReader(Read("index.html"));
+            var page=Path.Combine(root,topic+".html");
+            File.WriteAllText(page,reader.ReadToEnd().Replace("const initialTopic='start'", "const initialTopic='"+topic+"'"));
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(page){UseShellExecute=true});
+        }
+        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            MessageBox.Show(owner,"无法打开默认浏览器。请用浏览器打开解压目录中的「帮助中心/index.html」。","帮助中心");
+        }
+    }
+
     private void ShowGuide(Window owner)
     {
         using var file = typeof(MainWindow).Assembly.GetManifestResourceStream("Glow.Guide.md");
@@ -46,12 +84,18 @@ public partial class MainWindow
         };
         dialog.Resources.MergedDictionaries.Add(Resources);
         var root=new DockPanel { Margin=new Thickness(24,16,18,16) };
+        var help=new Button { Content="打开图文帮助中心", HorizontalAlignment=HorizontalAlignment.Left,
+            Margin=new Thickness(0,12,0,0) };
+        help.Click+=(_,_)=>OpenHelp(dialog,"start");
+        var actions=new DockPanel();
+        DockPanel.SetDock(actions,Dock.Bottom);
+        root.Children.Add(actions);
         var close=new Button { Content=owner==this ? "开始修图" : "返回设置", IsDefault=true,
             IsCancel=true, MinWidth=110, HorizontalAlignment=HorizontalAlignment.Right,
             Style=(Style)FindResource("PrimaryButton"), Margin=new Thickness(0,12,8,0) };
         close.Click+=(_,_)=>dialog.Close();
-        DockPanel.SetDock(close,Dock.Bottom);
-        root.Children.Add(close);
+        DockPanel.SetDock(close,Dock.Right);
+        actions.Children.Add(close); actions.Children.Add(help);
         var body=new StackPanel { Margin=new Thickness(0,0,14,0) };
         while(reader.ReadLine() is string line)
         {
