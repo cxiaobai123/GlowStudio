@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="356" height="56" viewBox="0 0 356 56" role="img" aria-label="下载 Windows 免安装版 x64">
+  <defs><linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="35%"><stop stop-color="#80e4f6"/><stop offset="1" stop-color="#b9a6ff"/></linearGradient></defs>
+  <rect x="1" y="1" width="354" height="54" rx="12" fill="url(#glow)"/>
+  <path d="M34 16v16m-7-7 7 7 7-7M23 33v5h22v-5" fill="none" stroke="#12152c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="61" y="35" fill="#10132c" font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="bold">下载 Windows 免安装版</text>
+  <rect x="282" y="15" width="54" height="26" rx="7" fill="#12152c" opacity=".9"/>
+  <text x="309" y="33" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="15" font-weight="bold">x64</text>
+</svg>

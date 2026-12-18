@@ -1,35 +1,39 @@
-<p align="center"><img src="work/Glow/Huangu.png" alt="光效工作台" width="96"></p>
+<p align="center"><img src="work/Glow/Huangu.png" width="72" alt="光效工作台"></p>
 <h1 align="center">光效工作台 · GlowStudio</h1>
-<p align="center">从一张场照，到一个世界。</p>
-<p align="center"><a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-Windows-x64.zip"><strong>下载 Windows 免安装版</strong></a>　·　<a href="https://github.com/cxiaobai123/GlowStudio/releases">版本记录</a>　·　<a href="OPEN-EDITION.md">使用指南</a></p>
+<p align="center"><strong>为 Cos 摄影师制作的 Windows 修图软件</strong><br>给假发补一道轮廓光，让雪花落在人物身后，或把漫展场馆变成角色的世界。</p>
 
-光效工作台是为 Cos 摄影师制作的 Windows 修图软件。你可以把漫展照片直接拖进来，压住舞台灯的高光，给假发补一圈轮廓光，再给背景加上飘雪。满意后，把同一套效果用到整组照片上。
+<p align="center">
+  <a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-Windows-x64.zip"><img width="318" src="docs/media/download.svg" alt="下载 Windows 免安装版 x64"></a>
+</p>
+<p align="center">Windows 10 / 11 · 64 位 · 约 424 MiB · 开源预览版<br>
+<a href="https://github.com/cxiaobai123/GlowStudio/releases/tag/v5.2.0-preview.1">备用下载</a>　·　<a href="#第一次使用">第一次使用</a>　·　<a href="OPEN-EDITION.md">AI 设置指南</a>　·　<a href="https://github.com/cxiaobai123/GlowStudio/issues">反馈问题</a></p>
+
+<p align="center">
+  <a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4"><img src="docs/media/glowstudio-30s.webp" width="768" alt="30 秒宣传片《从一张场照，到一个世界》：人物蒙版、清理路人、场景合成、实时辉光、虚拟影棚与落雪效果"></a><br>
+  <strong>从一张场照，到一个世界</strong>　·　30 秒静音预览　·　<a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4">下载有声原片（1080p60）</a>
+</p>
+
+## 片里的效果怎么做
+
+| 看这里 | 在工作台里操作 | 需要什么 |
+| --- | --- | --- |
+| 00:05　分开人物与背景 | 在「蒙版」点「API 人物蒙版」，用画笔补选或擦除边缘 | fal.ai |
+| 00:07　去掉路人与灯架 | 在「AI 合成」选「自由涂选」，涂红要清理的地方，点「API 重绘红区」 | fal.ai |
+| 00:10　从展馆走进山林 | 在「整图编辑」描述新场景，保留多轮候选，随时回看 | 自选图片编辑 API 或本地模型 |
+| 00:14　让霓虹灯泛光 | 在「辉光」调强度和扩散半径，用高光保护留住衣服纹理 | 可离线 |
+| 00:18　给人物补光 | 在虚拟影棚拖动光源，调整颜色、强度和范围 | 基础布光可离线，人物分区需蒙版 |
+| 00:22　给场景加雪 | 在「特效」选择雪花，调大小、密度和虚化，用蒙版避开人物 | 基础特效可离线 |
+
+片中使用 AI 样片和界面动画演示效果。开源版支持整体人物选区，暂不逐人细分头发与服装。云端服务需要自己的密钥，可能收费，发送照片前请确认授权。
 
 ## 第一次使用
 
-1. 下载上面的 **GlowStudio-Windows-x64.zip**，右键选择「全部解压」。适用于 Windows 10 / 11 x64。
-2. 打开解压后的文件夹，双击 **CaptureOneGlowV41.exe**。保留这个文件名是为了兼容已有的 Capture One 配方。
-3. 拖入一张照片副本，打开「辉光」，试着调整强度和扩散半径。按住空格查看原图，双击滑杆圆点复位。
-4. 点击「导出」，选好格式和保存位置。第一次建议导出副本。
+1. **[点击下载 GlowStudio-Windows-x64.zip](https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-Windows-x64.zip)**。如果进入发布页，在 **Assets** 下选择这个文件。Source code 是开发者用的源码。
+2. 右键选择「全部解压」，打开解压后的文件夹，双击 **CaptureOneGlowV41.exe**。这个文件名用于兼容已有的 Capture One 配方。
+3. 拖入照片副本，打开「辉光」试着调节强度。按住空格对照原图，双击滑杆圆点复位。
+4. 点「导出」选择格式和位置。整组场照可以保存预设、同步调整，再批量导出。
 
-**基础修图可以离线使用**，无需安装 Capture One、ComfyUI 或注册 AI 服务。网页上的 Code → Download ZIP 下载的是源码。
-
-## 能用它做什么
-
-| 拍摄时遇到的问题 | 可以尝试的工具 |
-| --- | --- |
-| 舞台灯太硬，衣服上的亮片容易过曝 | 用实时辉光调节发光范围，配合高光保护和直方图 |
-| 环境光偏暗，人物缺少轮廓 | 在虚拟影棚中移动光源，调整颜色、强度和范围 |
-| 想给画面增加季节感 | 叠加樱花、枫叶或雪花，调整分布、景深和遮挡 |
-| 灯架或路人抢镜 | 涂出要清理的区域，局部重绘后对照原图 |
-| 同一张照片想试几套场景 | 保留多轮合成候选，回到之前的版本继续改 |
-| 一整组照片需要统一风格 | 保存预设、同步调整，批量导出 |
-
-## 可选的 AI 服务
-
-- **整图编辑**支持 OpenAI、Gemini、千问和兼容图片编辑接口。也可以使用自己部署的本地模型。
-- **人物蒙版、红区重绘和超分**可用 fal.ai。在「设置 → AI 模型」填写自己的密钥。云端人物蒙版识别整体前景，暂不逐人细分头发和衣服。
-- **隐私和费用**　云端操作会向服务商发送图片副本和相关信息，可能产生费用。请先取得被摄者同意，确认服务和发送内容后再提交。
+**基础修图无需安装 Capture One 或 ComfyUI。** 如果想使用云端 AI，打开「设置 → AI 模型」，按[配置指南](OPEN-EDITION.md)添加服务。整图编辑支持 OpenAI、Gemini、千问和兼容接口。人物蒙版、局部重绘和候选超分共用一个 fal.ai 密钥。
 
 ## 开发与反馈
 
