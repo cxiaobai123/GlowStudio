@@ -422,6 +422,7 @@ public partial class MainWindow
             footer.Children.Add(button);
             button.Click+=(_,_)=>{try{action();}catch(Exception ex){MessageBox.Show(window,ex.Message,"设置操作未完成");}};
         }
+        Tool("使用说明",()=>ShowGuide(window));
         Tool("恢复本页默认",()=>Fill(defaults,active));
         Tool("导出…",()=>{
             var dlg=new SaveFileDialog{Filter="工作台设置|*.json",FileName="光效工作台-偏好设置.json"};

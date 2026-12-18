@@ -29,6 +29,7 @@ internal static class Program
             CleanRetiredImages();
             var app = new Application();
             var window = new MainWindow(paths);
+            if (paths.Length == 0) window.OfferGuide();
             inbox.Start((files, token) => window.Dispatcher.InvokeAsync(() =>
             {
                 if (files.Length > 0)
