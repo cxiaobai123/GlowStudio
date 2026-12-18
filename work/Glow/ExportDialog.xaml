@@ -1,0 +1,227 @@
+<Window x:Class="CaptureOneGlow.ExportDialog" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:CaptureOneGlow"
+        Title="辉光 · 导出" Width="646" Height="672" MinWidth="480" MinHeight="402"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="#14181E" Foreground="#EDF3F7"
+        FontFamily="Microsoft YaHei UI" FontSize="13" UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Panel" Color="#1C242C" />
+        <SolidColorBrush x:Key="Input" Color="#141A20" />
+        <SolidColorBrush x:Key="Line" Color="#3A4956" />
+        <SolidColorBrush x:Key="Text" Color="#EDF3F7" />
+        <SolidColorBrush x:Key="Muted" Color="#AAB8C6" />
+        <SolidColorBrush x:Key="Accent" Color="#88DFCF" />
+        <SolidColorBrush x:Key="Error" Color="#FFB7BA" />
+
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="Background" Value="{StaticResource Input}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="CaretBrush" Value="{StaticResource Accent}" />
+            <Setter Property="SelectionBrush" Value="#396B69" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="9,5" />
+            <Setter Property="Height" Value="34" />
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="{StaticResource Accent}" /></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.48" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+            <Setter Property="Background" Value="#283541" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="13,7" />
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.84" /></Trigger>
+                            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.65" /></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#F4FCFA" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{StaticResource Text}" />
+        </Style>
+        <Style x:Key="FormatChip" TargetType="RadioButton" BasedOn="{StaticResource {x:Type RadioButton}}">
+            <Setter Property="Foreground" Value="{StaticResource Muted}" />
+            <Setter Property="Background" Value="{StaticResource Input}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Line}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="MinHeight" Value="38" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Chip" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1" CornerRadius="5" Padding="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chip" Property="Background" Value="#253641" /></Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Chip" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Chip" Property="Background" Value="#213C3C" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chip" Property="BorderBrush" Value="#F4FCFA" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="local:GlideSlider">
+            <Setter Property="Height" Value="31" />
+            <Setter Property="Cursor" Value="SizeWE" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{StaticResource Accent}" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="22,18,22,12">
+            <TextBlock x:Name="Heading" Text="导出当前图片" FontSize="23" FontWeight="SemiBold" />
+            <TextBlock Text="导出创建新文件。重名时自动加编号。" Style="{StaticResource Hint}" Margin="0,5,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="22,0,22,12">
+            <StackPanel>
+                <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="14" Margin="0,0,0,11">
+                    <StackPanel>
+                        <Label Content="保存位置" Target="{Binding ElementName=FolderBox}" Style="{StaticResource FieldLabel}" />
+                        <DockPanel>
+                            <Button x:Name="BrowseButton" Content="选择文件夹…" DockPanel.Dock="Right" Margin="8,0,0,0" Click="Browse_Click" />
+                            <TextBox x:Name="FolderBox" AutomationProperties.Name="保存位置" />
+                        </DockPanel>
+
+                        <Label x:Name="NameLabel" Content="文件名" Target="{Binding ElementName=NameBox}" Style="{StaticResource FieldLabel}" Margin="0,11,0,6" />
+                        <DockPanel>
+                            <Border Background="#253540" DockPanel.Dock="Right" Padding="10,0" MinWidth="55" CornerRadius="0,4,4,0">
+                                <TextBlock x:Name="ExtensionLabel" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="{StaticResource Accent}" />
+                            </Border>
+                            <TextBox x:Name="NameBox" AutomationProperties.Name="文件名" TextChanged="Name_Changed" />
+                        </DockPanel>
+                        <TextBlock x:Name="NameExample" Style="{StaticResource Hint}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="7" Padding="14">
+                    <StackPanel>
+                        <TextBlock Text="格式" FontWeight="SemiBold" Margin="0,0,0,6" />
+                        <UniformGrid Columns="4">
+                            <RadioButton x:Name="TiffChoice" Content="TIFF" GroupName="ExportFormat" Tag="Tiff" IsChecked="True" Checked="Format_Changed"
+                                         Style="{StaticResource FormatChip}" Margin="0,0,4,0" />
+                            <RadioButton x:Name="PngChoice" Content="PNG" GroupName="ExportFormat" Tag="Png" Checked="Format_Changed"
+                                         Style="{StaticResource FormatChip}" Margin="2,0" />
+                            <RadioButton x:Name="JpegChoice" Content="JPEG" GroupName="ExportFormat" Tag="Jpeg" Checked="Format_Changed"
+                                         Style="{StaticResource FormatChip}" Margin="2,0" />
+                            <RadioButton x:Name="WebpChoice" Content="WebP" GroupName="ExportFormat" Tag="WebP" Checked="Format_Changed"
+                                         Style="{StaticResource FormatChip}" Margin="4,0,0,0" />
+                        </UniformGrid>
+
+                        <Grid Margin="0,11,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel x:Name="DepthPanel" Margin="0,0,9,0">
+                                <TextBlock Text="位深" FontWeight="SemiBold" Margin="0,0,0,7" />
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="EightChoice" Content="8 位" GroupName="BitDepth" Margin="0,0,14,0" />
+                                    <RadioButton x:Name="SixteenChoice" Content="16 位" GroupName="BitDepth" IsChecked="True" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <CheckBox x:Name="TiffZip" Grid.Column="1" Content="ZIP 无损压缩" IsChecked="True" VerticalAlignment="Center"
+                                      ToolTip="关闭时输出无压缩 TIFF。" />
+
+                            <StackPanel x:Name="PngPanel" Grid.Column="1" Visibility="Collapsed">
+                                <DockPanel Margin="0,0,0,1">
+                                    <TextBlock x:Name="PngLevelValue" Text="6 / 9" DockPanel.Dock="Right" Foreground="{StaticResource Accent}" />
+                                    <TextBlock Text="无损压缩级别" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <local:GlideSlider x:Name="PngLevel" Minimum="0" Maximum="9" Value="6" IsSnapToTickEnabled="True" TickFrequency="1"
+                                        SmallChange="1" LargeChange="2" AutomationProperties.Name="PNG 压缩级别"
+                                        ToolTip="双击圆点恢复默认压缩级别。压缩级别只影响文件大小和导出速度。" />
+                            </StackPanel>
+
+                            <StackPanel x:Name="QualityPanel" Visibility="Collapsed" Margin="0,0,9,0">
+                                <DockPanel Margin="0,0,0,1">
+                                    <TextBlock x:Name="QualityValue" Text="92" DockPanel.Dock="Right" Foreground="{StaticResource Accent}" />
+                                    <TextBlock Text="画质" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <local:GlideSlider x:Name="QualitySlider" Minimum="1" Maximum="100" Value="92" IsSnapToTickEnabled="True" TickFrequency="1"
+                                        SmallChange="1" LargeChange="5" AutomationProperties.Name="画质"
+                                        ToolTip="双击圆点恢复默认画质。" />
+                            </StackPanel>
+
+                            <CheckBox x:Name="WebpLossless" Grid.Column="1" Content="无损 WebP" Visibility="Collapsed"
+                                      VerticalAlignment="Center" Checked="WebpMode_Changed" Unchecked="WebpMode_Changed" />
+                        </Grid>
+
+                        <Border Height="1" Background="{StaticResource Line}" Margin="0,11,0,10" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                            <StackPanel Margin="0,0,10,0">
+                                <TextBlock Text="图像大小" FontWeight="SemiBold" Margin="0,0,0,7" />
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox x:Name="LimitEdge" Content="限制长边" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <TextBox x:Name="LongEdgeBox" Text="3000" MaxLength="10" Height="30" Width="62"
+                                             IsEnabled="{Binding IsChecked, ElementName=LimitEdge}" AutomationProperties.Name="最长边像素" />
+                                    <TextBlock Text="px" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="6,0,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="色彩配置" FontWeight="SemiBold" Margin="0,0,0,7" />
+                                <WrapPanel VerticalAlignment="Center" MinHeight="30">
+                                    <RadioButton x:Name="SrgbChoice" Content="sRGB" GroupName="ColourProfile" Click="Profile_Click" Margin="0,5,10,3" />
+                                    <RadioButton x:Name="PreserveSource" Content="保留源 ICC" GroupName="ColourProfile" Click="Profile_Click" Margin="0,5,0,3"
+                                                 ToolTip="宽色域 TIFF 建议保留原图的色彩配置。无 ICC 时按 sRGB 解读。" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="#1A222A" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="22,12">
+            <DockPanel LastChildFill="True">
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button Content="取消" IsCancel="True" MinWidth="72" Margin="0,0,8,0" />
+                    <Button x:Name="ExportButton" Content="导出" IsDefault="True" Click="Export_Click" MinWidth="84" FontWeight="SemiBold"
+                            Background="{StaticResource Accent}" BorderBrush="{StaticResource Accent}" Foreground="#112626" />
+                </StackPanel>
+                <TextBlock x:Name="ErrorText" Foreground="{StaticResource Error}" FontSize="12" TextWrapping="Wrap"
+                           Margin="0,0,10,0" VerticalAlignment="Center" AutomationProperties.LiveSetting="Assertive" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

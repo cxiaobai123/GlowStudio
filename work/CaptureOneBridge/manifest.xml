@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<settings>
+  <id>local.captureoneglow.roundtrip</id>
+  <name>辉光工作台 · 原生回传</name>
+  <description>将 Capture One 的 TIFF 副本交给辉光工作台，再把选中的成品交回会话。</description>
+  <manufacturer>Capture One Glow</manufacturer>
+  <version>1.0.0</version>
+  <entryPoint>GlowRoundTripPlugin</entryPoint>
+</settings>

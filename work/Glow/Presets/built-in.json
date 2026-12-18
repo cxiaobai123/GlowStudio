@@ -1,0 +1,12 @@
+[
+  {"Id":"Everyday","Name":"日常","Category":"常用","Settings":{"Knee":-1,"Strength":0.48,"RadiusPercent":2.2,"Threshold":0.68,"Softness":0.45,"Saturation":1,"HighlightProtection":0.6}},
+  {"Id":"Portrait","Name":"柔光人像","Category":"常用","Settings":{"Knee":-1,"Strength":0.36,"RadiusPercent":3.4,"Threshold":0.76,"Softness":0.7,"Saturation":0.88,"HighlightProtection":0.82}},
+  {"Id":"Neon","Name":"彩色霓虹","Category":"常用","Settings":{"Knee":-1,"Strength":0.78,"RadiusPercent":4.6,"Threshold":0.6,"Softness":0.52,"Saturation":1.2,"HighlightProtection":0.65,"Streaks":0.18}},
+  {"Id":"Manga","Name":"漫画高光","Category":"常用","Settings":{"Knee":0.3,"Strength":0.74,"RadiusPercent":2.7,"Threshold":0.75,"Softness":0.26,"Saturation":1.12,"HighlightProtection":0.79,"Streaks":0.12,"Warmth":0,"SourceCeiling":0.94,"LuminanceOnly":false,"BlendMode":2}},
+  {"Id":"Mist","Name":"梦幻柔雾","Category":"常用","Settings":{"Knee":0.66,"Strength":0.54,"RadiusPercent":7.4,"Threshold":0.62,"Softness":0.88,"Saturation":0.68,"HighlightProtection":0.72,"Streaks":0,"Warmth":0.14,"SourceCeiling":0.83,"LuminanceOnly":false,"BlendMode":1}},
+  {"Id":"ConventionFlash","Name":"漫展闪灯","Category":"Cos 场照","Settings":{"Knee":0.42,"Strength":0.32,"RadiusPercent":2,"Threshold":0.83,"Softness":0.45,"Saturation":0.84,"HighlightProtection":0.93,"Streaks":0,"Warmth":0,"SourceCeiling":0.86,"LuminanceOnly":true}},
+  {"Id":"NightBlue","Name":"夜景冷光","Category":"Cos 场照","Settings":{"Knee":0.58,"Strength":0.74,"RadiusPercent":5.4,"Threshold":0.63,"Softness":0.77,"Saturation":1.23,"HighlightProtection":0.79,"Streaks":0.1,"Warmth":-0.59,"SourceCeiling":0.93,"LuminanceOnly":false,"BlendMode":1}},
+  {"Id":"StageSpot","Name":"舞台追光","Category":"Cos 场照","Settings":{"Knee":0.36,"Strength":0.7,"RadiusPercent":5.2,"Threshold":0.81,"Softness":0.43,"Saturation":1.07,"HighlightProtection":0.83,"Streaks":0.37,"Warmth":0,"SourceCeiling":0.92,"LuminanceOnly":false,"BlendMode":1}},
+  {"Id":"StudioRim","Name":"棚拍轮廓","Category":"Cos 场照","Settings":{"Knee":0.37,"Strength":0.49,"RadiusPercent":1.8,"Threshold":0.76,"Softness":0.33,"Saturation":0.91,"HighlightProtection":0.86,"Streaks":0.03,"Warmth":-0.06,"SourceCeiling":0.81}},
+  {"Id":"GoldenRim","Name":"逆光金边","Category":"Cos 场照","Settings":{"Knee":0.56,"Strength":0.61,"RadiusPercent":5.8,"Threshold":0.71,"Softness":0.76,"Saturation":0.92,"HighlightProtection":0.88,"Streaks":0.04,"Warmth":0.58,"SourceCeiling":0.91,"LuminanceOnly":false,"BlendMode":1}}
+]
