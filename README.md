@@ -1,30 +1,61 @@
-<p align="center"><img src="work/Glow/Huangu.png" width="72" alt="光效工作台"></p>
-<h1 align="center">光效工作台 · GlowStudio</h1>
-<p align="center"><strong>为 Cos 摄影师制作的 Windows 修图软件</strong><br>给假发补一道轮廓光，让雪花落在人物身后，或把漫展场馆变成角色的世界。</p>
+<p align="center"><img src="docs/media/cover.webp" width="100%" alt="光效工作台 GlowStudio · 从一张场照，到一个世界"></p>
+
+<p align="center"><strong>为 Cos 摄影师打造的 Windows 后期工作台</strong><br>给人物补光，为场景加雪，或用 AI 清掉展馆里的路人和灯架。</p>
 
 <p align="center">
   <a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-Windows-x64.zip"><img width="318" src="docs/media/download.svg" alt="下载 Windows 免安装版 x64"></a>
 </p>
 <p align="center">Windows 10 / 11 · 64 位 · 约 424 MiB · 开源预览版<br>
-<a href="https://github.com/cxiaobai123/GlowStudio/releases/tag/v5.2.0-preview.1">备用下载</a>　·　<a href="#第一次使用">第一次使用</a>　·　<a href="OPEN-EDITION.md">AI 设置指南</a>　·　<a href="https://github.com/cxiaobai123/GlowStudio/issues">反馈问题</a></p>
+<a href="https://github.com/cxiaobai123/GlowStudio/releases">全部版本</a>　·　<a href="#修图前后">修图前后</a>　·　<a href="#特效画廊">特效画廊</a>　·　<a href="#第一次使用">第一次使用</a>　·　<a href="OPEN-EDITION.md">AI 设置指南</a>　·　<a href="https://github.com/cxiaobai123/GlowStudio/issues">反馈问题</a></p>
 
 <p align="center">
-  <a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4"><img src="docs/media/glowstudio-30s.webp" width="768" alt="30 秒宣传片《从一张场照，到一个世界》：人物蒙版、清理路人、场景合成、实时辉光、虚拟影棚与落雪效果"></a><br>
+  <a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4"><img src="docs/media/glowstudio-30s.webp" width="100%" alt="30 秒宣传片《从一张场照，到一个世界》：人物蒙版、清理路人、场景合成、实时辉光、虚拟影棚与落雪效果"></a><br>
   <strong>从一张场照，到一个世界</strong>　·　30 秒静音预览　·　<a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4">下载有声原片（1080p60）</a>
 </p>
 
-## 片里的效果怎么做
+## 修图前后
 
-| 看这里 | 在工作台里操作 | 需要什么 |
-| --- | --- | --- |
-| 00:05　分开人物与背景 | 在「蒙版」点「API 人物蒙版」，用画笔补选或擦除边缘 | fal.ai |
-| 00:07　去掉路人与灯架 | 在「AI 合成」选「自由涂选」，涂红要清理的地方，点「API 重绘红区」 | fal.ai |
-| 00:10　从展馆走进山林 | 在「整图编辑」描述新场景，保留多轮候选，随时回看 | 自选图片编辑 API 或本地模型 |
-| 00:14　让霓虹灯泛光 | 在「辉光」调强度和扩散半径，用高光保护留住衣服纹理 | 可离线 |
-| 00:18　给人物补光 | 在虚拟影棚拖动光源，调整颜色、强度和范围 | 基础布光可离线，人物分区需蒙版 |
-| 00:22　给场景加雪 | 在「特效」选择雪花，调大小、密度和虚化，用蒙版避开人物 | 基础特效可离线 |
+### 同一张场照，保留展馆或走进山林
 
-片中使用 AI 样片和界面动画演示效果。开源版支持整体人物选区，暂不逐人细分头发与服装。云端服务需要自己的密钥，可能收费，发送照片前请确认授权。
+![白发剑士在漫展原片、清除路人后和换成山林石阶后的并排对比](docs/media/journey.webp)
+
+**只想清场**　打开「AI 合成 → 自由涂选」，涂红路人和灯架，点「API 重绘红区」。留下墙面、地面和现场光线作为参考。
+
+**想换场景**　切到「整图编辑」，描述角色要去的地方。可以从这一句开始。
+
+> 保留人物的五官、发丝、服装纹样和握剑姿势。背景换成清晨的山林石阶，阳光从右上方穿过树梢，在白发边缘留下一道暖光。
+
+### 让霓虹亮起来，保留盔甲纹理
+
+![蓝色霓虹人像对比，右侧开启辉光后肩甲和灯带周围出现柔和光晕](docs/media/light.webp)
+
+在「辉光」里先调发光阈值，让灯带和金属反光先亮起来。再慢慢加大扩散半径。脸上也起雾时，试着提高阈值。按住空格随时看原图。
+
+## 特效画廊
+
+### 一处山林，三个季节
+
+![同一场景中的樱吹雪、枫林落日和冬日逆光三种效果](docs/media/seasons.webp)
+
+在「特效」里选一个组合预设，再调大小、密度和虚化。想让雪落在身后，用蒙版避开人物。想让近处的花瓣更清晰，把虚化调低。
+
+### 让烛火延伸到镜头前
+
+![烛光宫殿人像与叠加战斗余烬后的前后对比](docs/media/embers.webp)
+
+用「虚拟影棚」把暖色灯移到发梢一侧，再叠加「战斗余烬」。让几颗火星靠近镜头，注意避开眼睛和面部。
+
+*以上为宣传片 AI 样片与效果示意。视频含界面动画，实际生成结果随模型、照片和提示词而变化。*
+
+## 哪些功能可以离线用？
+
+| 想做什么 | 需要准备 |
+| --- | --- |
+| 实时辉光、虚拟布光、基础特效、画笔蒙版、批量导出 | 解压即可使用，无需注册 |
+| AI 整图改场景 | 自备 OpenAI、Gemini、千问或兼容接口，亦可配置本地 ComfyUI |
+| API 人物蒙版、红区重绘、生成结果超分 | 自备 fal.ai 密钥 |
+
+开源版的 API 人物蒙版选取整体人物，可用画笔补选或擦除，暂不支持逐人细分头发与服装。云端处理会向所选服务发送图片，可能收费。请先确认照片授权。[查看 AI 配置指南](OPEN-EDITION.md)
 
 ## 第一次使用
 
@@ -33,7 +64,7 @@
 3. 拖入照片副本，打开「辉光」试着调节强度。按住空格对照原图，双击滑杆圆点复位。
 4. 点「导出」选择格式和位置。整组场照可以保存预设、同步调整，再批量导出。
 
-**基础修图无需安装 Capture One 或 ComfyUI。** 如果想使用云端 AI，打开「设置 → AI 模型」，按[配置指南](OPEN-EDITION.md)添加服务。整图编辑支持 OpenAI、Gemini、千问和兼容接口。人物蒙版、局部重绘和候选超分共用一个 fal.ai 密钥。
+**无需安装 Capture One。** 如需使用 AI，打开「设置 → AI 模型」选择服务。
 
 ## 开发与反馈
 
