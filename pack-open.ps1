@@ -16,6 +16,9 @@ foreach($kind in '免安装-Windows-x64','源码'){
         Add-GlowEntry 'NOTICE.md' 'NOTICE.md'
         $helpRoot=if($kind -eq '源码'){'docs'}else{'帮助中心'}
         Add-GlowEntry 'docs/index.html' "$helpRoot/index.html"
+        foreach($shot in Get-ChildItem -LiteralPath 'docs/steps' -File){
+            if($shot.Extension -in '.png','.webp'){ Add-GlowEntry $shot.FullName "$helpRoot/steps/$($shot.Name)" }
+        }
         foreach($photo in 'journey','light','seasons','embers'){
             Add-GlowEntry "docs/media/$photo.webp" "$helpRoot/media/$photo.webp"
         }

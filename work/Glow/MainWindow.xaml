@@ -1,7 +1,7 @@
 <Window x:Class="CaptureOneGlow.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:CaptureOneGlow"
-        Title="光效工作台 V5.3.0 · Cos 场照后期" Icon="Huangu.png" Width="1360" Height="806" MinWidth="535" MinHeight="323"
+        Title="光效工作台 V5.3.1 · Cos 场照后期" Icon="Huangu.png" Width="1360" Height="806" MinWidth="535" MinHeight="323"
         WindowStartupLocation="CenterScreen" Background="#151619" Foreground="#E0E8EF"
         FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True"
         PreviewDragOver="Window_DragOver" PreviewDragLeave="Window_DragLeave" PreviewDrop="Window_Drop">
@@ -347,7 +347,7 @@
                 <StackPanel Orientation="Horizontal">
                     <Image Source="Huangu.png" Width="30" Height="30" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"/>
                     <TextBlock Text="光效工作台" FontWeight="SemiBold" FontSize="19" VerticalAlignment="Center"/>
-                    <TextBlock Text="  5.3.0" FontSize="11" Foreground="{StaticResource Accent}" VerticalAlignment="Center" ToolTip="Cos 场照后期 · F1 查看快捷键"/>
+                    <TextBlock Text="  5.3.1" FontSize="11" Foreground="{StaticResource Accent}" VerticalAlignment="Center" ToolTip="Cos 场照后期 · F1 查看快捷键"/>
                 </StackPanel>
                 <TextBlock x:Name="FileLabel" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,4,10,0" TextTrimming="CharacterEllipsis"/>
             </StackPanel>

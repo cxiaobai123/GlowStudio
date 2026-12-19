@@ -13,12 +13,24 @@ h1{font-size:clamp(22px,3vw,32px);line-height:1.4;margin:8px 0 22px}h2{font-size
 .note{padding:14px 18px;border-radius:10px}figure{margin:20px 0}img{width:100%;display:block;border-radius:10px}figcaption{text-align:center}article a{display:block;padding:10px 0;border-top:1px solid var(--line)}abbr{cursor:help;text-decoration:underline dotted;text-underline-offset:4px}footer{border-top:1px solid var(--line)}
 #terms{padding:8px 0;color:var(--a)}.map{display:flex;gap:6px}.map a{border:1px solid var(--line);border-radius:9px;text-align:center;padding:20px 6px;flex:1}.map a:nth-child(2){flex:2;background:var(--wash)}
 @media(max-width:750px){header,main,footer{padding:14px}main{display:block}nav{flex-direction:row;overflow:auto;white-space:nowrap;margin-bottom:12px}article{padding:18px}header span{display:none}nav a{padding:6px 10px}}
+.tour{display:grid;grid-template-columns:minmax(196px,2fr) minmax(0,3fr);gap:20px;align-items:start;margin:12px 0 28px}
+.choices{display:grid;gap:7px}.choices button{font-size:14px;line-height:1.55;text-align:left;padding:10px}
+.choices button[aria-pressed=true]{background:var(--wash);border-color:var(--a);color:var(--a);font-weight:bold}
+.screen{display:block;width:fit-content;position:relative;padding:0;margin:auto;border:0;cursor:zoom-in;max-width:100%}
+.screen img{width:auto;max-width:100%;max-height:490px;border-radius:6px}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 2px black)}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px}
+.pager button{font-size:14px;padding:4px 10px}.pager button:disabled{opacity:.35;cursor:default}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px;max-width:96vw;max-height:96vh;border-radius:12px}
+dialog::backdrop{background:#050713dc}dialog button{display:block;margin:0 0 8px auto;position:sticky;top:0;z-index:1}
+dialog .screen{max-width:none;cursor:auto}dialog .screen img{max-height:none;max-width:none;width:auto}
+@media(max-width:900px){.tour{grid-template-columns:1fr}.choices button{padding:6px}.choices{max-height:165px;overflow:auto}.visual{min-width:0}.screen img{max-height:400px}}
 </style>
 <body><header><b>光效工作台　<span> /　帮助中心</span></b><a href="#start">首页</a><button id="theme">明暗切换</button></header>
 <main><nav aria-label="分类"></nav><section><input type="search" id="search" placeholder="哪里不会？试试 去路人、雪花、打不开" aria-label="搜索全部教程">
 <article aria-live="polite"></article></section></main>
 <footer>原版软件：光效工作台　·　制作者：空之白　·　GPL-3.0-only　·　不提供担保<br>
-<a href="https://github.com/cxiaobai123/GlowStudio">项目及源码</a>　<a href="https://github.com/cxiaobai123/GlowStudio/blob/v5.3.0-preview.1/LICENSE">许可与再发布条件</a>　<a href="https://github.com/cxiaobai123/GlowStudio/issues">反馈问题</a></footer>
+<a href="https://github.com/cxiaobai123/GlowStudio">项目及源码</a>　<a href="https://github.com/cxiaobai123/GlowStudio/blob/v5.3.1-preview.1/LICENSE">许可与再发布条件</a>　<a href="https://github.com/cxiaobai123/GlowStudio/issues">反馈问题</a></footer>
 <noscript>请用支持 JavaScript 的浏览器打开，或阅读免安装包内的开始使用.txt。</noscript>
 <script>
 const initialTopic='start'
@@ -31,13 +43,13 @@ compare|快修|怎样对比原图和细节？|预览 100% 放大 分屏|按住�
 glow|辉光|怎样只让灯带发光？|霓虹 发光阈值 光晕|打开辉光，先把光晕亮度调低。|提高发光阈值，直到脸颊不再泛白。|缓慢增加扩散半径，让灯带周围出现一圈柔光。|阈值决定多亮才发光，半径决定光能散多远。
 fog|辉光|脸发白、画面像蒙了一层雾？|过曝 雾感|先降低光晕亮度，再收小扩散半径。|提高发光阈值，保留最亮的光源。|局部仍太亮时，在蒙版里用保护画笔涂过脸部。|按空格检查原片本身是否已经过曝。
 off|辉光|怎么只做合成，不加辉光？|关闭 光效 强度 0|在辉光区把辉光强度降到零。|切换到 AI 合成，选择需要的编辑方式。|检查生成图层是否可见，并保留该层强度。|合成图层强度和辉光强度分开控制。
-effects|特效|让雪落在人物身后|雪花 特效画廊 落雪|从快修打开「特效画廊」，选冬日逆光。|在特效区减小雪花尺寸，调节密度。|在当前特效的蒙版里避开人物，检查肩膀和发梢。|远处的雪用小颗粒，近处只留几片大的。
+effects|特效|让雪落在人物身后|雪花 特效画廊 落雪|从快修打开「特效画廊」，选冬日逆光。|回到特效区，选中需要调整的雪花层。|在当前特效的蒙版里避开人物，检查肩膀和发梢。|远处的雪用小颗粒，近处只留几片大的。
 petals|特效|樱花、枫叶怎样减少贴纸感？|景深 虚化 清晰|先选樱吹雪或枫林落日，降低密度。|改变分布，让大叶片避开眼睛和嘴。|按照片虚化程度调节特效虚化。想看清叶脉就降低虚化。|景深就是画面里前后有多大范围看得清。
 layers|特效|怎么叠加两种特效？|组合 多层 叠加单层|先在画廊挑一个主要效果。|在快修点「＋ 叠加单层」，增加第二种效果。|选中对应层再调参数和遮挡，逐层检查。|先定主效果，再用少量第二层补气氛。
 embers|特效|怎样给烛光加火星？|战斗余烬 火焰|选择战斗余烬，把数量降到不遮挡人物。|将较亮的火星留在光源附近，让脸部保持干净。|到镜头里的虚拟影棚补一点同方向的暖光。|如果人物肤色变橙，先减弱补光。
 lens|镜头|怎么营造速度感？|拖影 方向 镜头质感|进入镜头，选择带拖影的效果。|增加少量主效果强度，顺着人物动作调整方向。|用「尺度 / 拖影长度」控制拖影距离。|眼睛变糊时缩短拖影，先保证主体清楚。
-studio|镜头|怎样给人物补一道轮廓光？|虚拟影棚 灯光 补光|打开「镜头 → 虚拟影棚」，选一盏灯。|把灯拖到人物侧后方，调颜色和范围。|降到刚好能把头发和背景分开的强度。|先找照片里原有的光源，再决定灯放在哪侧。
-lights|镜头|多盏灯如何配合？|主灯 副灯 多光源|先只调整主灯，确定脸部亮暗方向。|再加一盏较弱的灯，提亮暗侧。|最后给头发边缘加一盏接近环境颜色的灯。|三盏灯都太亮时，脸部会失去立体感。
+studio|镜头|怎样给人物补一道轮廓光？|虚拟影棚 灯光 补光|打开「镜头 → 虚拟影棚」，勾选「点击放灯」。|点击照片放灯，拖动圆环移动，调整冷暖与范围。|降到刚好能把头发和背景分开的强度。|先找照片里原有的光源，再决定灯放在哪侧。
+lights|镜头|补光怎样融入现场？|补光 灯光 冷暖 范围|观察鼻影和衣服褶皱，判断现场光的方向。|从低强度开始，按环境调冷暖。|收小照射范围，让背景维持原有亮度。|脸部失去立体感时，试着减弱补光。
 grain|镜头|怎么加胶片颗粒？|噪点 暗角 复古|在镜头里找到胶片颗粒。|放大到 100%，从低强度开始增加。|回到适屏检查暗部，必要时减轻暗角。|暗角会压暗画面四周。原图已有明显噪点时少加颗粒。
 portrait|人像|怎么磨皮又保留皮肤纹理？|人像精修 磨皮 去色块|进入人像，放大脸颊和眼睛。|从小幅度「磨皮去色块」开始。|轻加「高频纹理 / 局部锐化」，对照睫毛和毛孔。|高频纹理指毛孔、发丝这样的细小变化。
 skin|人像|脸部明暗不均怎么办？|中性灰 肤色|在人像区用检查视图看明暗分布。|小幅调整中性灰明暗，保留鼻梁到脸颊的过渡。|切回正常画面，比较脸、脖子和手的亮度。|中性灰在这里用来辅助调整亮暗。
@@ -73,6 +85,218 @@ const alt={journey:'展馆原片、清场和山林换景对比',light:'开启辉
 const words={'API':'电脑连接外部服务的入口','蒙版':'决定效果作用范围的选区','阈值':'超过这个亮度才发光','超分':'推算细节、放大图片','候选':'生成后可供选择的结果','图层':'可以单独显示或隐藏的一层画面','ICC':'解释图片颜色的配置文件','预设':'保存好的一组调整参数','虚化':'让物体边缘变模糊','直方图':'把画面从暗到亮排成的分布图','色域':'能表示的颜色范围','密钥':'连接服务用的私人凭证'}
 function explain(s){return s.replace(new RegExp(Object.keys(words).join('|'),'g'),w=>'<abbr tabindex="0" title="'+words[w]+'">'+w+'</abbr>')}
 const link=d=>'<a href="#'+d[0]+'">'+d[2]+'</a>'
+const pins={
+"selectBatch":["batch",21,105,174,23,"勾「全选待处理」。示例的 3 / 3 表示三张都已勾选"],
+"oneBatch":["batch",29,442,119,27,"按住 Ctrl 点第二张可单独取消勾选，再点一次选回"],
+"syncBatch":["batch",22,825,179,29,"点「批量调节」选择同步方式"],
+"saveBatch":["batch",1302,945,117,32,"核对张数，再点右下角「批量导出副本」"],
+"outBatch":["exportBatch",504,116,104,34,"选择成品目录，检查文件后缀和格式"],
+"endBatch":["exportBatch",539,625,84,34,"点「导出」，等待整组处理完成"],"open":["main",1338,20,89,32,"在主窗口右上角点「＋ 添加图片」，选一张照片副本"],
+"queue":["main",22,127,175,174,"点左边的缩略图，切换正在调整的照片"],
+"all":["main",22,106,114,20,"勾「全选待处理」，检查右侧张数"],
+"canvas":["main",244,260,832,448,"在中央预览区看照片，按住空格对照原图"],
+"split":["main",327,79,46,27,"点「分屏」，同时看调整前后"],
+"zoom":["main",878,79,75,27,"点「原寸 100%」，放大看发丝或衣料"],
+"fit":["main",959,79,40,27,"点「适屏」回到全图"],
+"tools":["main",1129,211,284,68,"在右侧这两行切换工具"],
+"set":["main",910,20,60,32,"点顶部「设置…」"],
+"proj":["main",1046,20,64,32,"点「工程」，再选「保存当前照片工程」或「打开工程」"],
+"check":["main",1118,20,77,32,"点「核对 TIFF」，按提示依次选两张副本"],
+"conn":["main",1203,20,126,32,"点顶部「Capture One 接入」"],
+"job":["main",837,20,65,32,"点「AI 任务」，查看进度和结果"],
+"save":["main",1321,945,98,32,"点右下角「导出…」"],
+"quick":["t7",27,7,67,29,"点右侧第一行的「快修」"],
+"auto":["t7",26,110,66,28,"点「自动起调」，等画面更新"],
+"style":["t7",166,110,66,28,"点「保存风格」，给这套参数取名"],
+"styles":["t7",96,110,66,28,"换张照片，点「我的风格」选刚才保存的风格"],
+"gallery":["t7",26,361,66,27,"点「特效画廊」，打开挑选窗口"],
+"append":["t7",96,361,82,27,"点「＋ 叠加单层」，保留原有效果"],
+"undo":["t7",198,80,38,21,"点「撤销」退回上一步，也可以按 Ctrl + Z"],
+"redo":["t7",240,80,38,21,"点「重做」恢复刚撤销的操作"],
+"dot":["t7",140,300,22,22,"双击滑杆上的圆点复位。圆点位置会随数值变化"],
+"glow":["t0",166,7,65,29,"点第一行「辉光」"],
+"total":["t0",22,80,269,44,"把「全局辉光强度」圆点拖到最左端，关闭辉光"],
+"lum":["t0",21,417,270,47,"调光晕亮度。脸发白时先往左拖"],
+"rad":["t0",21,476,270,48,"调扩散半径，往左收窄光晕"],
+"th":["t0",21,536,270,48,"发光阈值往右拖，减少参与发光的区域"],
+"fx":["t1",234,7,66,29,"回到主窗口，点第一行「特效」"],
+"blur":["t1",22,309,269,50,"向左拖「整组虚化」让素材更清晰"],
+"layer":["t1",23,385,266,29,"展开图层列表，先选要改的那一层"],
+"layerMask":["t1",26,479,262,28,"点「本层蒙版」，用画笔保护脸或整个人"],
+"strength":["t1",23,619,266,49,"往左拖「特效强度」，减少抢眼的光点"],
+"hide":["b1",26,475,162,23,"向下滚动，已有整体人物蒙版时可勾「避开人物」"],
+"place":["b1",26,560,77,27,"点「定位」，再在画面上指定效果中心"],
+"combos":["gallery",209,16,52,30,"点顶部「Cos 组合」，查看搭配好的效果"],
+"snow":["gallery",19,171,184,30,"在左边找到「初雪 · 冬日逆光」，先试放"],
+"spring":["gallery",19,246,184,30,"点「春日 · 樱吹雪」，下面一项是「秋祭 · 枫林落日」"],
+"fire":["gallery",19,432,184,30,"找到「焰舞 · 战斗余烬」并试用"],
+"apply":["gallery",1094,842,110,31,"确认右下角的应用方式。「替换全部特效」会替换现有组合"],
+"lens":["t2",234,37,66,30,"点第二行「镜头」"],
+"mode":["t2",23,233,266,29,"展开主效果列表，选拖影类效果"],
+"amount":["t2",22,270,268,48,"轻推「主效果强度」查看变化"],
+"more":["t2",23,393,266,29,"展开「更多选项」，调方向、长度或暗角"],
+"grain":["t2",22,333,268,46,"往右轻推「胶片颗粒」"],
+"studio":["t2",23,174,266,28,"展开「虚拟影棚 · 光影联动」"],
+"pick":["studio",27,210,236,25,"勾选「点击放灯」，在照片上点击放置，拖圆环移动"],
+"power":["studio",22,274,268,47,"把「补光强度」从 0 稍微调高，再看脸部明暗"],
+"temp":["studio",22,333,268,47,"调「冷暖」，尽量贴近现场光线"],
+"range":["studio",22,394,268,48,"调「照射范围」，避免整张照片都被提亮"],
+"portrait":["t3",27,37,67,30,"点第二行「人像」"],
+"inspect":["t3",23,191,266,29,"打开检查视图，下拉选一个预览方式。结束后切回「正常」"],
+"smooth":["t3",22,258,268,49,"轻调「磨皮去色块」"],
+"detail":["t3",22,319,268,49,"用「高频纹理」少量补回细节"],
+"gray":["t3",22,380,268,49,"小幅调整「中性灰明暗」"],
+"mask":["t4",96,37,67,30,"点第二行「蒙版」"],
+"apiMask":["t4",26,214,279,27,"点「API 人物蒙版」，确认有权上传后再发送"],
+"subject":["t4",23,373,53,29,"识别完成后，选「人物」调整主体"],
+"bg":["t4",251,373,55,29,"要改背景时选最右边的「背景」"],
+"fix":["t4",26,446,90,27,"选择「补选」，涂过漏掉的假发或披风"],
+"erase":["t4",119,446,91,27,"选择「擦除」，擦掉误选的背景"],
+"edge":["t4",214,446,91,27,"点「修边」，放大检查接缝"],
+"protect":["t4",24,180,282,29,"展开「手绘保护」，它和下方人物选区的补选是两套工具"],
+"pen":["brush",33,213,80,28,"选「画笔」，在照片上涂过要保护的脸部"],
+"size":["brush",32,245,249,46,"拖动「大小」，修发梢时用小笔刷"],
+"block":["brush",35,326,202,24,"需要时勾选，同时阻止这部分向外发光"],
+"color":["t5",166,37,65,30,"点第二行「色彩」"],
+"clip":["t5",26,435,157,25,"勾「亮暗预警」，红色表示亮部，蓝色表示暗部"],
+"high":["t5",22,316,284,46,"轻推「压高光」，观察白衣和舞台灯"],
+"rgb":["main",1265,84,92,29,"点直方图右上角的列表，切换要看的颜色通道"],
+"ai":["t6",96,7,67,30,"点第一行「AI 合成」"],
+"whole":["t6",26,239,129,27,"选「整图编辑」"],
+"free":["t6",26,306,262,27,"点「自由涂选」。切到蒙版后，只在照片上涂红杂物"],
+"prompt":["ai",23,408,266,82,"向下滚动，在大输入框写清想保留和改变的内容"],
+"template":["ai",26,379,262,27,"点「分类提示词库」，选择已有的文字模板"],
+"send":["ai",26,618,262,28,"使用云端时点「API 整图编辑」，核对服务与发送范围"],
+"paint":["paint2",19,241,268,49,"在重绘面板向下滚动，在这里填写补齐背景的要求"],
+"paintFix":["paint2",25,354,176,28,"用「补选」和「擦除」修正红区，不要涂到人物"],
+"fill":["paint2",25,323,263,28,"点「API 重绘红区」，确认后才发送"],
+"result":["result",26,303,61,80,"在生成结果里点候选缩略图"],
+"next":["result",26,407,129,27,"点「继续修下一轮」，以当前结果为基础"],
+"rewrite":["result",158,407,130,27,"想重做时选「改这轮提示词」。有可用生成记录时按钮才会亮"],
+"up":["result",158,438,130,27,"点「超分设置…」"],
+"target":["super",24,383,265,30,"打开「目标尺寸」，选 2× 或 4K"],
+"ups":["super",26,632,262,28,"点「API 超分」，确认费用后再继续"],
+"strengthAI":["super",23,202,266,30,"展开「AI 超分」查看候选"],
+"strengthLayer":["result",22,602,268,58,"检查「本层强度」是否大于零"],
+"original":["result",26,219,129,28,"点「原图 / 效果」比较画面"],
+"jobs":["jobs",16,40,389,30,"这里显示后台处理开关，下面列出任务。空列表表示暂无任务"],
+"model":["s9",12,511,131,44,"在左栏往下找「AI 模型」"],
+"api":["s9",202,72,640,27,"点「管理 AI 接口」配置整图服务"],
+"fal":["s9",202,104,640,27,"点「fal.ai」配置人物蒙版、重绘和超分"],
+"folder":["s9",725,237,60,32,"点「浏览…」，选择 ComfyUI 安装目录"],
+"saveSettings":["s9",756,669,96,32,"点「保存设置」"],
+"provider":["cloud",23,46,510,32,"下拉选择有图片编辑权限的服务"],
+"modelName":["cloud",23,108,510,32,"填模型名称，核对下方的接口地址"],
+"key":["cloud",23,246,510,32,"在空白框粘贴自己的密钥，不要发给别人"],
+"saveCloud":["cloud",365,374,166,35,"点「保存」"],
+"keyFal":["fal",22,80,450,34,"粘贴 fal.ai 提供的密钥"],
+"saveFal":["fal",325,181,146,36,"点「保存」再返回需要的工具"],
+"privacy":["s9",199,135,643,22,"先确认服务和费用。云端编辑会发送图片"],
+"keys":["s12",12,642,132,41,"在设置左侧滚动到底，点「快捷键」"],
+"searchKey":["s12",200,144,626,32,"在这里输入操作名，例如「撤销」"],
+"changeKey":["s12",200,356,626,28,"点按键列表选择新组合，再保存设置"],
+"preview":["s1",12,159,132,43,"选择「预览质量」"],
+"quality":["s1",200,78,643,47,"拖动预览比例，越往右细节越多"],
+"display":["s0",12,116,132,43,"点「显示与色彩」"],
+"icc":["s0",200,122,319,28,"仅在已有匹配屏幕的配置时，选「选择显示器 ICC」"],
+"recovery":["s5",12,334,132,43,"点「工程恢复」查看自动保存选项"],
+"interval":["s5",200,113,644,43,"调整保存间隔，完成后保存设置"],
+"directory":["export",504,116,104,34,"点「选择文件夹…」，选一个新位置"],
+"jpeg":["export",324,303,138,37,"发给朋友可选 JPEG。继续精修可选左侧 TIFF"],
+"tiff":["export",36,303,138,37,"选 TIFF，确认下方位深是 16 位"],
+"output":["export",539,626,84,34,"检查保存位置和文件名，再点「导出」"],
+"copy":["connect",35,179,106,30,"点「复制本程序路径」，在 Capture One 的程序选择框里粘贴"],
+"inbox":["connect",589,350,56,29,"用第一行「选择…」指定单独的收图目录"],
+"outbox":["connect",589,389,56,29,"第二行选不同的成品目录，确认后保存接入设置"],
+"welcome":["welcome",524,632,110,32,"首次独立打开时，点「开始修图」进入工作台"],
+"help":["welcome",24,632,123,32,"点「打开图文帮助中心」，离线也能查教程"]}
+const walkthrough={"start":["open","quick","auto","save","directory","jpeg","output"],
+"install":["welcome","open"],
+"layout":["queue","canvas","tools","save"],
+"quick":["quick","auto","glow","th"],
+"style":["quick","style","queue","styles"],
+"compare":["split","zoom","fit"],
+"glow":["glow","lum","th","rad"],
+"fog":["glow","lum","rad","th","protect","pen"],
+"off":["glow","total","ai","whole","strengthLayer"],
+"effects":["quick","gallery","combos","snow","apply","fx","layerMask","hide"],
+"petals":["quick","gallery","combos","spring","apply","fx","blur","place"],
+"layers":["quick","gallery","append","fx","layer","strength","layerMask"],
+"embers":["quick","gallery","combos","fire","apply","fx","strength","lens","studio","temp"],
+"lens":["lens","mode","amount","more"],
+"studio":["lens","studio","pick","power","range"],
+"lights":["lens","studio","power","temp","range"],
+"grain":["lens","grain","more","zoom"],
+"portrait":["zoom","portrait","smooth","detail"],
+"skin":["portrait","inspect","gray","inspect"],
+"mask":["set","model","fal","keyFal","saveFal","mask","apiMask","subject","bg"],
+"brush":["mask","subject","fix","erase","edge"],
+"protect":["mask","protect","pen","size","block"],
+"color":["rgb","color","clip","high"],
+"icc":["set","display","icc","saveSettings"],
+"tiff":["save","tiff","check"],
+"ai":["ai","whole","prompt","send"],
+"cleanup":["ai","whole","free","paintFix","paint","fill"],
+"prompt":["ai","whole","template","prompt"],
+"round":["result","next","prompt","rewrite","proj"],
+"upscale":["result","up","target","ups"],
+"jobs":["job","jobs"],
+"api":["set","model","api","provider","modelName","key","saveCloud"],
+"fal":["set","model","fal","keyFal","saveFal"],
+"local":["set","model","folder","saveSettings"],
+"privacy":["set","model","privacy"],
+"batch":["selectBatch","oneBatch","syncBatch","saveBatch","outBatch","endBatch"],
+"project":["proj","set","recovery","interval"],
+"export":["save","directory","jpeg","output"],
+"capture":["conn","copy","inbox","outbox"],
+"settings":["set","keys","searchKey","changeKey","saveSettings"],
+"reset":["undo","redo","dot"],
+"runtime":["welcome","help"],
+"preview":["set","preview","quality","saveSettings","zoom"],
+"noresult":["job","result","original","strengthLayer"]}
+function walk(id){
+ const host=$('#walk'), list=walkthrough[id]
+ if(!host||!list)return
+ const tip=['install','runtime'].includes(id)?'以下是启动成功后的界面。若还没打开，请先看下方文字。':'按顺序点步骤，跟着黄框和箭头操作。点图片可放大。'
+ host.innerHTML='<small>'+tip+'</small><div class="tour"><div class="choices" aria-label="点击查看各步截图"></div><div class="visual"><button class="screen" aria-label="放大本步截图"></button><figcaption></figcaption><div class="pager"><button>上一步</button><small aria-live="polite"></small><button>下一步</button></div></div></div>'
+ const choices=host.querySelector('.choices'), screen=host.querySelector('.screen'), pager=host.querySelector('.pager')
+ let at=0
+ const show=i=>{
+   at=i
+   const [name,x,y,w,h,label]=pins[list[i]]
+   Array.from(choices.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+   const active=choices.children[i];if(choices.scrollHeight>choices.clientHeight)choices.scrollTop+=active.getBoundingClientRect().top-choices.getBoundingClientRect().top-6
+   pager.firstChild.disabled=i===0;pager.lastChild.disabled=i===list.length-1
+   pager.children[1].textContent=(i+1)+' / '+list.length
+   const image=new Image()
+   image.alt=label
+   screen.replaceChildren(image)
+   image.onload=()=>{
+    if(screen.firstChild!==image)return
+    const W=image.naturalWidth,H=image.naturalHeight
+    const scale=Math.max(1,Math.min(2.8,W/440)), r=12*scale
+    const cx=x+w/2,below=y<H/2, edge=below?y+h+5:y-5, sign=below?1:-1
+    const cy=edge+sign*3.25*r
+    const overlay=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    overlay.setAttribute('viewBox','0 0 '+W+' '+H)
+    overlay.setAttribute('aria-hidden','true')
+    overlay.innerHTML=`<g stroke="#ffca47" fill="none" stroke-width="${2.6*scale}" stroke-linejoin="round"><rect x="${x-3}" y="${y-3}" width="${w+6}" height="${h+6}" rx="5"/><path d="M${cx} ${cy}V${edge+sign*4}m${-.56*r} ${sign*.7*r}l${.56*r} ${-sign*.7*r}l${.56*r} ${sign*.7*r}"/></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffca47"/><text x="${cx}" y="${cy+r*.37}" text-anchor="middle" fill="#15171a" font-size="${r*1.08}" font-weight="bold">${i+1}</text>`
+    screen.append(overlay)
+   }
+   image.src='steps/'+name+(['main','batch'].includes(name)?'.webp':'.png')
+   host.querySelector('figcaption').textContent='开源版 5.3.0 界面'+(['result','super'].includes(name)?' · 候选为演示数据':'')+(['main','batch','t7','b7','result','gallery'].includes(name)?' · 照片为AI生成，仅供参考。':'')
+ }
+ list.forEach((key,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'　'+pins[key][5];b.onclick=()=>show(i);choices.append(b)})
+ pager.firstChild.onclick=()=>show(at-1);pager.lastChild.onclick=()=>show(at+1)
+ screen.onclick=()=>{
+  const d=document.createElement('dialog'), close=document.createElement('button'), full=document.createElement('div')
+  close.textContent='关闭 ×';close.onclick=()=>d.close()
+  full.className='screen';full.innerHTML=screen.innerHTML
+  d.append(close,full,host.querySelector('figcaption').cloneNode(true));document.body.append(d)
+  d.onclose=()=>d.remove();d.showModal()
+ }
+ show(0)
+}
 function render(){
  const d=find(location.hash.slice(1))||find(initialTopic)||data[0], [id,group,title,keys,...steps]=d
  const norm=s=>s.toLowerCase().replace(/[\s，。？?]/g,'')
@@ -87,11 +311,12 @@ function render(){
  if(related.length<2)related.push(find(id==='quick'?'glow':'quick'))
  box.innerHTML='<small>'+group+'　/　共 '+data.length+' 篇</small><h1>'+title+'</h1>'+
  (id==='start'||id==='layout'?'<div class="map"><a href="#batch">左侧<br>照片队列</a><a href="#compare">中央<br>画面预览</a><a href="#quick">右侧<br>调整工具</a></div>':'')+
- '<ol>'+steps.map(s=>'<li><span>'+explain(s)+'</span></li>').join('')+'</ol><div class="note">'+explain(note)+'</div><div id="terms" role="status"></div>'+
+ '<div id="walk"></div><h2>操作要点</h2><ol>'+steps.map(s=>'<li><span>'+explain(s)+'</span></li>').join('')+'</ol><div class="note">'+explain(note)+'</div><div id="terms" role="status"></div>'+
  (pic?'<figure><img src="media/'+pic+'.webp" alt="'+alt[pic]+'"><figcaption>照片为AI生成，仅供参考。</figcaption></figure>':'')+
  (id==='runtime'?'<a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">微软运行库（联网下载）</a>':'')+
- (id==='install'?'<a href="https://github.com/cxiaobai123/GlowStudio/releases/tag/v5.3.0-preview.1">下载免安装版</a>':'')+
- '<h2>相关教程</h2>'+related.map(link).join('')+'<a href="#'+data[(data.indexOf(d)+1)%data.length][0]+'">下一篇　→　'+data[(data.indexOf(d)+1)%data.length][2]+'</a>'
+ (id==='install'?'<a href="https://github.com/cxiaobai123/GlowStudio/releases/tag/v5.3.1-preview.1">下载免安装版</a>':'')+
+ '<h2>相关教程</h2>'+related.map(link).join('')+'<details><summary>全部 44 篇图解目录</summary>'+groups.map(g=>'<h2>'+g+'</h2>'+data.filter(t=>t[1]===g).map(link).join('')).join('')+'</details>'+'<a href="#'+data[(data.indexOf(d)+1)%data.length][0]+'">下一篇　→　'+data[(data.indexOf(d)+1)%data.length][2]+'</a>'
+ walk(id)
 }
 function go(){search.value='';render();window.scrollTo(0,0)}
 window.onhashchange=go

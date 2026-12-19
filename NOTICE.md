@@ -14,5 +14,5 @@
 
 发布修改版请按 GPL 第 5、6 条提供对应源码及构建所需文件。已按 Apache-2.0 发布的历史版本保留原许可。第三方库、素材、模型及服务分别适用其各自条款，见 MODEL-NOTICES.md 与随包声明。
 
-本版 5.3.0-preview.1 自 5.2.1 更新，新增离线帮助中心、工具区帮助入口与制作者声明。修改日期见 Git 提交记录。
-对应完整源码与构建脚本（无需额外费用）：https://github.com/cxiaobai123/GlowStudio/tree/v5.3.0-preview.1
+本版 5.3.1-preview.1 自 5.3.0 更新，新增分步截图、定位标注和可放大图解。修改日期见 Git 提交记录。
+对应完整源码与构建脚本（无需额外费用）：https://github.com/cxiaobai123/GlowStudio/tree/v5.3.1-preview.1

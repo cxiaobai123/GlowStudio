@@ -4,20 +4,20 @@
 <p align="center"><strong>给 Cos 摄影师的 Windows 修图工具</strong><br>从漫展清场、人物补光到飘雪和换景，在同一张照片上接着修。</p>
 
 <p align="center">
-<img alt="开源预览版 5.3.0" src="https://img.shields.io/badge/preview-5.3.0-9be3dc?style=flat-square">
+<img alt="开源预览版 5.3.1" src="https://img.shields.io/badge/preview-5.3.1-9be3dc?style=flat-square">
 <img alt="Windows 10 和 11 x64" src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-9ebaff?style=flat-square">
 <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0--only-b7a7ff?style=flat-square"></a>
 </p>
 <p align="center">
-<a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.3.0-preview.1/GlowStudio-Windows-x64.zip"><img width="318" src="docs/media/download.svg" alt="下载 Windows 免安装版 x64"></a>　<a href="https://cxiaobai123.github.io/GlowStudio/"><img src="docs/media/guide.svg" width="186" alt="使用说明 · 44 篇可搜索教程"></a>
+<a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.3.1-preview.1/GlowStudio-Windows-x64.zip"><img width="318" src="docs/media/download.svg" alt="下载 Windows 免安装版 x64"></a>　<a href="https://cxiaobai123.github.io/GlowStudio/"><img src="docs/media/guide.svg" width="186" alt="使用说明 · 44 篇可搜索教程"></a>
 </p>
 
-<p align="center">约 426 MiB　·　解压即用　·　基础修图可离线　·　云端 AI 需自备服务<br>
+<p align="center">约 431 MiB　·　解压即用　·　基础修图可离线　·　云端 AI 需自备服务<br>
 <a href="#快速开始">安装步骤</a>　 /　<a href="#工作区">界面导览</a>　 /　<a href="#修图前后">修图前后</a>　 /　<a href="#特效画廊">特效画廊</a>　 /　<a href="#连接-ai">连接 AI</a>　 /　<a href="#常见问题">常见问题</a>　 /　<a href="https://github.com/cxiaobai123/GlowStudio/releases">全部版本</a></p>
 
 ## 30 秒看完一张场照的变化
 
-<p align="center"><a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4"><img width="100%" src="docs/media/glowstudio-30s.webp" alt="从展馆清场、山林换景、霓虹辉光到雪花叠加的 30 秒宣传片"></a><br><sub>照片为AI生成，仅供参考。</sub><br>上方为静音预览，含界面动画　·　<a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.2.0-preview.1/GlowStudio-30s-1080p60.mp4">下载有声原片 · 1080p60</a></p>
+<p align="center"><a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.3.1-preview.1/GlowStudio-30s-1080p60.mp4"><img width="100%" src="docs/media/glowstudio-30s.webp" alt="从展馆清场、山林换景、霓虹辉光到雪花叠加的 30 秒宣传片"></a><br><sub>照片为AI生成，仅供参考。</sub><br>上方为静音预览，含界面动画　·　<a href="https://github.com/cxiaobai123/GlowStudio/releases/download/v5.3.1-preview.1/GlowStudio-30s-1080p60.mp4">下载有声原片 · 1080p60</a></p>
 
 | 想做什么 | 从哪里开始 | 需要联网吗 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@
 
 ## 快速开始
 
-1. **[下载 Windows 免安装包](https://github.com/cxiaobai123/GlowStudio/releases/download/v5.3.0-preview.1/GlowStudio-Windows-x64.zip)**。文件名是 `GlowStudio-Windows-x64.zip`。发布页中的 Source code 是给开发者的源码。
+1. **[下载 Windows 免安装包](https://github.com/cxiaobai123/GlowStudio/releases/download/v5.3.1-preview.1/GlowStudio-Windows-x64.zip)**。文件名是 `GlowStudio-Windows-x64.zip`。发布页中的 Source code 是给开发者的源码。
 2. 右键压缩包，选「全部解压」。双击 **CaptureOneGlowV41.exe**。这个文件名为兼容已有的 Capture One 配方保留。
 3. 拖入一张照片副本，打开「快修 → 自动起调」。按住空格看原图，松开看效果。
 4. 点「导出」，先把 JPG 副本存到新文件夹。想明天接着修，记得再保存工程。
@@ -39,7 +39,11 @@
 
 ## 工作区
 
-![左侧选择照片，中间对比画面，右侧调整效果，底部导出](docs/media/workspace.svg)
+<p align="center"><a href="https://cxiaobai123.github.io/GlowStudio/#layout"><img src="docs/steps/main.webp" width="100%" alt="开源版工作区实机界面，点击查看带箭头的操作图解"></a><br><sub>光效工作台 5.3.0 开源版界面 · 照片为AI生成，仅供参考。</sub></p>
+
+**跟着黄框操作**　[第一次修图](https://cxiaobai123.github.io/GlowStudio/#start) · [清理路人](https://cxiaobai123.github.io/GlowStudio/#cleanup) · [修正人物选区](https://cxiaobai123.github.io/GlowStudio/#brush) · [批量导出](https://cxiaobai123.github.io/GlowStudio/#batch)
+
+点步骤切换截图，点截图放大。不同屏幕下按钮位置会有变化，请以按钮名称为准。
 
 左边点照片决定**现在修哪张**，勾选决定**这次批量处理哪些**。右侧八个工具区各有独立教程。
 
@@ -52,7 +56,7 @@
 | [人像](https://cxiaobai123.github.io/GlowStudio/#portrait) | 皮肤色块明显，妆容需要保留 | 放大脸颊，小幅磨皮 |
 | [蒙版](https://cxiaobai123.github.io/GlowStudio/#mask) | 只想改背景或保护脸 | 指定生效区域，用画笔补选 |
 | [色彩](https://cxiaobai123.github.io/GlowStudio/#color) | 舞台灯让衣服失去纹理 | 分别看红、绿、蓝的亮度分布 |
-| [镜头](https://cxiaobai123.github.io/GlowStudio/#lens) | 补光、颗粒、运动拖影 | 展开虚拟影棚，先调一盏灯 |
+| [镜头](https://cxiaobai123.github.io/GlowStudio/#lens) | 补光、颗粒、运动拖影 | 展开虚拟影棚，点击画面放灯 |
 
 ## 修图前后
 
@@ -87,11 +91,11 @@
 
 打开「镜头 → 虚拟影棚」。先观察鼻影和衣褶，判断现场光从哪里来。
 
-1. **主灯**确定脸部的亮暗方向。
-2. **补光灯**从另一侧轻轻提亮阴影，保留脸部起伏。
-3. **轮廓灯**沿着发梢或肩线打光，让人物与深色背景分开。
+1. 勾选「点击放灯」，在画面里点击，再拖圆环调整位置。
+2. 从低强度开始补光，让脸部保留明暗变化。
+3. 根据现场光线调整冷暖和照射范围，观察发梢和肩线。
 
-逐盏调整位置、颜色、强度和范围。调完退回整张画面看一次。[多灯布光教程](https://cxiaobai123.github.io/GlowStudio/#lights)
+[跟着箭头调整补光](https://cxiaobai123.github.io/GlowStudio/#lights)
 
 ### 04　放大看肤色、发丝和衣料
 
@@ -233,7 +237,7 @@
 
 ## 帮助与反馈
 
-[在线帮助中心](https://cxiaobai123.github.io/GlowStudio/) 收录 44 篇教程，可搜索「去路人」「假发」「打不开」。悬停或点带虚线的术语，就能看到解释。离线阅读请打开免安装包内的 `帮助中心/index.html`。
+[在线帮助中心](https://cxiaobai123.github.io/GlowStudio/) 收录 44 篇分步图解，配有 31 张开源版界面截图和局部截图，可搜索「去路人」「假发」「打不开」。悬停或点带虚线的术语，就能看到解释。离线阅读请打开免安装包内的 `帮助中心/index.html`。
 
 [反馈问题](https://github.com/cxiaobai123/GlowStudio/issues) 时请写明 Windows 版本、图片格式、操作步骤和实际结果。请勿附上密钥、个人目录或未经同意的照片。
 

@@ -47,7 +47,7 @@ public partial class MainWindow
         try
         {
             var root=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "GlowStudio","OpenEdition","Help","5.3.0");
+                "GlowStudio","OpenEdition","Help","5.3.1");
             Directory.CreateDirectory(Path.Combine(root,"media"));
             var assembly=typeof(MainWindow).Assembly;
             Stream Read(string name)=>assembly.GetManifestResourceStream("Glow.Help."+name)
@@ -57,6 +57,17 @@ public partial class MainWindow
                 using var source=Read(photo);
                 using var output=File.Create(Path.Combine(root,"media",photo));
                 source.CopyTo(output);
+            }
+            var folder=Path.Combine(root,"steps");
+            Directory.CreateDirectory(folder);
+            const string prefix="Glow.Help.steps.";
+            foreach(var name in assembly.GetManifestResourceNames().Where(n=>n.StartsWith(prefix,StringComparison.Ordinal)))
+            {
+                var target=Path.Combine(folder,name[prefix.Length..]);
+                using var input=assembly.GetManifestResourceStream(name)!;
+                if(File.Exists(target) && new FileInfo(target).Length==input.Length) continue;
+                using var output=File.Create(target);
+                input.CopyTo(output);
             }
             using var reader=new StreamReader(Read("index.html"));
             var page=Path.Combine(root,topic+".html");
